@@ -839,7 +839,7 @@ $("buyBtn").onclick = ()=>{
 if(window.BZTienda) BZTienda.init("libreria");
 renderCart();
 $("favN").textContent = favs.size;
-fetch("products.json?v=1796228389").then(r=>r.json()).then(list=>{
+fetch("products.json?v=1796232390").then(r=>r.json()).then(list=>{
   ALL = list.map(withOff).map(p=>({...p, _n:norm(p.name), _w:[...new Set(indexWords(p))]}));
   BYCODE = new Map(ALL.map(p=>[p.code,p]));
   cart = cart.map(x=>{ const p = BYCODE.get(x.code); return p ? {...x, name:p.name, price:p.price, sh:p.sh, si:p.si, availability:p.availability, saleUnit:p.saleUnit} : x; });
