@@ -292,6 +292,8 @@ footer{padding-block:20px 120px}
 .sale-nav small{margin-left:6px;color:#FFE3EC;font-weight:600}
 .price s,.m-price s{font-family:var(--f-body);font-size:.55em;font-weight:600;color:var(--muted);margin-left:6px}
 .off{position:absolute;right:8px;bottom:8px;background:var(--yellow);color:#151823;font-family:var(--f-display);font-size:1.05rem;line-height:1;padding:5px 7px;border-radius:8px;transform:rotate(4deg)}
+.nuevo{position:absolute;right:8px;top:8px;background:var(--blue);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px}
+.nstrip{color:var(--ink)}.nstrip p{color:var(--muted)}
 .mode .tag{display:inline-block;margin-top:4px;background:var(--pink);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:6px}
 .box.sale-box{background:var(--pink);color:#fff}.box.sale-box p{color:#FFE3EC}.box.sale-box b{font-family:var(--f-display);font-weight:400;font-size:1.8rem;color:var(--yellow);line-height:1}
 
@@ -355,6 +357,16 @@ footer{padding-block:20px 120px}
   </section>
 
 
+
+  <section id="nuevos">
+    <div class="wrap">
+      <div class="sec-head" style="display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between">
+        <div><span class="eyebrow">Recién llegados</span><h2>Nuevos ingresos</h2><p><b id="nNuevos">Productos</b> nuevos que podés pedir. Son por encargo: los pedimos al proveedor apenas se acredita el pago.</p></div>
+        <button class="btn btn-navy" type="button" id="seeNuevos">Ver todos los nuevos</button>
+      </div>
+      <div class="strip nstrip" id="nuevosStrip"><p class="loading">Cargando novedades…</p></div>
+    </div>
+  </section>
 
   <section id="marcas">
     <div class="wrap brands">
@@ -615,6 +627,7 @@ function filtered(){
   return ALL.filter(p => (!st.mode || st.mode==="all" || p.availability===st.mode)
       && (st.cat==="Todas" || p.category===st.cat)
       && (!st.favOnly || favs.has(p.code))
+      && (!st.nuevos || p.nuevo)
       && (!b || b.aliases.some(a => ` ${p._n} `.includes(` ${norm(a)} `))))
     .map((p,i)=>({p,i,s:score(p,st.q)})).filter(x=>x.s>=0)
     .sort((a,b)=>b.s-a.s || a.i-b.i).map(x=>x.p);
@@ -625,6 +638,7 @@ const sheetURL = p => `img/p/s${String(p.sh).padStart(3,"0")}.jpg`;
 const hasPic = p => p && p.sh != null;
 const imgHTML = p => hasPic(p)
   ? `<span class="spr" role="img" aria-label="${esc(nice(p.name))}" style="background-image:url(${sheetURL(p)});background-position:${(p.si%GRID)*25}% ${Math.floor(p.si/GRID)*25}%"></span>`
+  : p.image ? `<img class="spr" src="${esc(p.image)}" alt="${esc(nice(p.name))}" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;width:calc(100% - 12px);height:calc(100% - 12px)" onerror="this.outerHTML='<span class=noimg><strong>BZ</strong><span>Sin imagen</span></span>'">`
   : `<span class="noimg"><strong>BZ</strong><span>Sin imagen</span></span>`;
 // recorta la foto de un producto de su hoja, para compartirla
 async function picBlob(p){
@@ -643,7 +657,7 @@ const statusTxt = p => p.availability==="local" ? "En stock" : "Por encargo";
 
 function cardHTML(p){
   return `<article class="card" data-code="${esc(p.code)}">
-    <button class="pic" type="button" data-open="${esc(p.code)}" aria-label="Ver ${esc(nice(p.name))}">${imgHTML(p)}<span class="status ${p.availability}">${statusTxt(p)}</span>${p.oldPrice?'<span class="off">-30%</span>':""}</button>
+    <button class="pic" type="button" data-open="${esc(p.code)}" aria-label="Ver ${esc(nice(p.name))}">${imgHTML(p)}<span class="status ${p.availability}">${statusTxt(p)}</span>${p.oldPrice?'<span class="off">-30%</span>':""}${p.nuevo?'<span class="nuevo">Nuevo</span>':""}</button>
     <div class="info">
       <small>Cód. ${esc(p.code)}</small>
       <h3><button type="button" data-open="${esc(p.code)}">${esc(nice(p.name))}</button></h3>
@@ -665,9 +679,9 @@ function render(){
   $("grid").innerHTML = show.length ? show.map(cardHTML).join("")
     : `<div class="empty" style="grid-column:1/-1"><h3>No encontramos ese producto</h3><p>Probá con menos palabras, un nombre parecido o la categoría del producto.</p><a class="btn btn-wa wa-dyn" href="${waLink("Hola BZ, estoy buscando: "+st.q)}" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>`;
   $("more").hidden = st.shown >= lastList.length;
-  $("catTitle").textContent = st.favOnly ? "Tus guardados" : st.mode==="local" ? "En stock · 30% OFF" : st.mode==="order" ? "Productos por encargo" : "Todos los productos";
+  $("catTitle").textContent = st.nuevos ? "Nuevos ingresos" : st.favOnly ? "Tus guardados" : st.mode==="local" ? "En stock · 30% OFF" : st.mode==="order" ? "Productos por encargo" : "Todos los productos";
   $("catCount").textContent = `${lastList.length.toLocaleString("es-AR")} productos encontrados${st.brand?` · marca ${st.brand}`:""}`;
-  $("clearAll").hidden = !(st.q || st.cat!=="Todas" || st.brand || st.favOnly);
+  $("clearAll").hidden = !(st.q || st.cat!=="Todas" || st.brand || st.favOnly || st.nuevos);
   $("qClear").hidden = !st.q;
   document.querySelectorAll("#cats .chip").forEach(c=>c.setAttribute("aria-pressed", c.dataset.cat===st.cat));
   document.querySelectorAll(".mode").forEach(m=>m.setAttribute("aria-pressed", m.dataset.mode===st.mode));
@@ -684,7 +698,7 @@ let qTimer;
 $("q").addEventListener("input", e=>{ clearTimeout(qTimer); qTimer = setTimeout(()=>{ st.q = e.target.value; st.shown = PAGE; if(!st.mode) st.mode = "all"; render(); }, 180); });
 $("qClear").onclick = ()=>{ $("q").value=""; update({q:""}); $("q").focus(); };
 $("more").onclick = ()=>{ st.shown += PAGE; render(); };
-$("clearAll").onclick = ()=>{ $("q").value=""; update({q:"",cat:"Todas",brand:"",favOnly:false}); };
+$("clearAll").onclick = ()=>{ $("q").value=""; update({q:"",cat:"Todas",brand:"",favOnly:false,nuevos:false}); };
 $("favBtn").onclick = ()=>{ update({favOnly:!st.favOnly, mode: st.mode||"all"}); scrollTo("catalogo"); };
 $("clearBrand").onclick = ()=>update({brand:""});
 $("goSearch").onclick = ()=>{ if(!st.mode) update({mode:"all"}); scrollTo("catalogo"); setTimeout(()=>$("q").focus({preventScroll:true}),400); };
@@ -805,6 +819,7 @@ function fromHash(){
   const combo = h.match(/^combo-(\d)$/);
   if(combo){ document.querySelectorAll(".combo").forEach(c=>c.classList.toggle("featured", c.id===h)); return; }
   if(h==="ofertas"){ scrollTo("ofertas"); return; }
+  if(h==="nuevos"){ update({mode:"all", nuevos:true}); scrollTo("catalogo"); return; }
   if(h==="local"||h==="encargo"){ update({mode:h==="local"?"local":"order"}); scrollTo("catalogo"); return; }
   const prod = h.match(/^producto-(.+)$/);
   if(prod){ update({mode:"all"}); openProduct(prod[1]); return; }
@@ -834,7 +849,7 @@ fetch("products.json").then(r=>r.json()).then(list=>{
   $("nLocal").textContent = ALL.filter(p=>p.availability==="local").length.toLocaleString("es-AR");
   $("nOrder").textContent = ALL.filter(p=>p.availability==="order").length.toLocaleString("es-AR");
   $("nAll").textContent = ALL.length.toLocaleString("es-AR");
-  renderSale();
+  renderSale(); renderNuevos();
   render(); fromHash();
 }).catch(()=>{ $("catCount").textContent = "No pudimos cargar los productos. Escribinos por WhatsApp y te ayudamos."; $("saleStrip").innerHTML = "<p>Escribinos por WhatsApp y te contamos las ofertas.</p>"; });
 
@@ -852,6 +867,13 @@ function renderSale(){
 }
 const seeSale = ()=>{ $("q").value=""; update({mode:"local", cat:"Todas", brand:"", q:"", favOnly:false}); scrollTo("catalogo"); };
 $("seeSale").onclick = seeSale;
+function renderNuevos(){
+  const nu = ALL.filter(p=>p.nuevo);
+  $("nNuevos").textContent = `${nu.length.toLocaleString("es-AR")} productos`;
+  $("nuevosStrip").innerHTML = nu.length ? nu.filter(p=>p.image||hasPic(p)).slice(0,24).map(cardHTML).join("") : "<p>Pronto vas a ver acá lo último que llegó.</p>";
+  $("nuevos").hidden = !nu.length;
+}
+$("seeNuevos").onclick = ()=>{ $("q").value=""; update({mode:"all", cat:"Todas", brand:"", q:"", favOnly:false, nuevos:true}); scrollTo("catalogo"); };
 $("sPrev").onclick = ()=>$("saleStrip").scrollBy({left:-400,behavior:"smooth"});
 $("sNext").onclick = ()=>$("saleStrip").scrollBy({left:400,behavior:"smooth"});
 </script>
