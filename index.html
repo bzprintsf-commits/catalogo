@@ -817,10 +817,11 @@ window.addEventListener("hashchange", fromHash);
 /* ===== COMPRA ONLINE (pantalla de tienda.js; precios y pedido los arma el servidor) ===== */
 $("buyBtn").onclick = ()=>{
   if(!cart.length) return;
+  if(!window.BZTienda){ alert("No pudimos abrir el pago. Revisá tu conexión y recargá la página, o mandanos el pedido por WhatsApp."); return; }
   $("cartWrap").hidden = true;
   BZTienda.checkout({kind:"libreria", items: cart.map(x=>({code:x.code, q:x.quantity})), onSent: ()=>{ cart = []; saveCart(); }});
 };
-BZTienda.init("libreria");
+if(window.BZTienda) BZTienda.init("libreria");
 renderCart();
 $("favN").textContent = favs.size;
 fetch("products.json").then(r=>r.json()).then(list=>{
