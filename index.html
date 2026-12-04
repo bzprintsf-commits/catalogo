@@ -329,12 +329,12 @@ footer{padding-block:20px 120px}
   <div class="wrap intro">
     <span class="eyebrow">Catálogo general BZ</span>
     <h1>Todo lo que necesitás para estudiar, <em>solo en BZ.</em></h1>
-    <p class="lead">Descubrí las promociones, elegí dónde querés buscar y armá tu pedido. Siempre vas a ver si el producto está en stock o se consigue por encargo.</p>
+    <p class="lead">Descubrí las promociones, elegí dónde querés buscar y armá tu pedido. Lo que tenemos en stock tiene 30% off.</p>
     <div class="ctas">
       <button class="btn btn-navy" type="button" id="goSearch">⌕ Buscar productos</button>
       <a class="btn btn-wa wa" data-msg="Hola BZ, necesito ayuda para encontrar un producto." href="#">Te ayudamos por WhatsApp</a>
     </div>
-    <div class="points-row" aria-label="Opciones del catálogo"><span><b>✓</b> Productos en stock con 30% off</span><span><b>↻</b> Productos por encargo</span><span><b>→</b> Pedido directo</span></div>
+    <div class="points-row" aria-label="Opciones del catálogo"><span><b>✓</b> Productos en stock con 30% off</span><span><b>→</b> Pagás online</span><span><b>🚚</b> Envío o retiro en un Punto BZ</span></div>
   </div>
   </div>
 
@@ -361,7 +361,7 @@ footer{padding-block:20px 120px}
   <section id="nuevos">
     <div class="wrap">
       <div class="sec-head" style="display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between">
-        <div><span class="eyebrow">Recién llegados</span><h2>Nuevos ingresos</h2><p><b id="nNuevos">Productos</b> nuevos que podés pedir. Son por encargo: los pedimos al proveedor apenas se acredita el pago.</p></div>
+        <div><span class="eyebrow">Recién llegados</span><h2>Nuevos ingresos</h2><p><b id="nNuevos">Productos</b> nuevos que ya podés pedir.</p></div>
         <button class="btn btn-navy" type="button" id="seeNuevos">Ver todos los nuevos</button>
       </div>
       <div class="strip nstrip" id="nuevosStrip"><p class="loading">Cargando novedades…</p></div>
@@ -385,8 +385,7 @@ footer{padding-block:20px 120px}
       <div class="sec-head"><span class="eyebrow">Ahora elegí dónde buscar</span><h2>¿Qué productos querés ver?</h2><p class="guide" id="modeGuide">Seleccioná una opción para continuar.</p></div>
       <div class="modes" role="group" aria-label="Dónde buscar">
         <button class="mode local" type="button" data-mode="local" aria-pressed="false"><span class="ic">✓</span><span><strong>En stock</strong><small>Te lo mandamos o lo retirás ya</small><span class="tag">30% OFF</span></span><em id="nLocal">–</em></button>
-        <button class="mode order" type="button" data-mode="order" aria-pressed="false"><span class="ic">↻</span><span><strong>Productos por encargo</strong><small>Los pedimos especialmente para vos</small></span><em id="nOrder">–</em></button>
-        <button class="mode all" type="button" data-mode="all" aria-pressed="false"><span class="ic">▦</span><span><strong>Ver todo el catálogo</strong><small>En stock y por encargo</small></span><em id="nAll">–</em></button>
+        <button class="mode all" type="button" data-mode="all" aria-pressed="false"><span class="ic">▦</span><span><strong>Ver todo el catálogo</strong><small>Todos los productos</small></span><em id="nAll">–</em></button>
       </div>
     </div>
   </section>
@@ -460,7 +459,7 @@ footer{padding-block:20px 120px}
     <div class="d-foot" id="cartFoot">
       <label>Tu nombre<input id="custName" placeholder="Escribí tu nombre" autocomplete="name"></label>
       <div class="total"><span>Total estimado</span><strong id="cartTotal">$ 0</strong></div>
-      <p>Pagás online con Mercado Pago o transferencia. Los productos por encargo los pedimos al proveedor cuando se acredita el pago.</p>
+      <p>Pagás online con Mercado Pago o transferencia. Te lo enviamos o lo retirás en un Punto BZ.</p>
       <button class="btn btn-navy" id="buyBtn" type="button">Finalizar compra y pagar</button>
       <a class="btn btn-line" id="sendOrder" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
       <button class="clear" type="button" id="emptyCart">Vaciar pedido</button>
@@ -657,7 +656,7 @@ const statusTxt = p => p.availability==="local" ? "En stock" : "Por encargo";
 
 function cardHTML(p){
   return `<article class="card" data-code="${esc(p.code)}">
-    <button class="pic" type="button" data-open="${esc(p.code)}" aria-label="Ver ${esc(nice(p.name))}">${imgHTML(p)}<span class="status ${p.availability}">${statusTxt(p)}</span>${p.oldPrice?'<span class="off">-30%</span>':""}${p.nuevo?'<span class="nuevo">Nuevo</span>':""}</button>
+    <button class="pic" type="button" data-open="${esc(p.code)}" aria-label="Ver ${esc(nice(p.name))}">${imgHTML(p)}${p.availability==="local"?'<span class="status local">En stock</span>':""}${p.oldPrice?'<span class="off">-30%</span>':""}${p.nuevo?'<span class="nuevo">Nuevo</span>':""}</button>
     <div class="info">
       <small>Cód. ${esc(p.code)}</small>
       <h3><button type="button" data-open="${esc(p.code)}">${esc(nice(p.name))}</button></h3>
@@ -679,7 +678,7 @@ function render(){
   $("grid").innerHTML = show.length ? show.map(cardHTML).join("")
     : `<div class="empty" style="grid-column:1/-1"><h3>No encontramos ese producto</h3><p>Probá con menos palabras, un nombre parecido o la categoría del producto.</p><a class="btn btn-wa wa-dyn" href="${waLink("Hola BZ, estoy buscando: "+st.q)}" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>`;
   $("more").hidden = st.shown >= lastList.length;
-  $("catTitle").textContent = st.nuevos ? "Nuevos ingresos" : st.favOnly ? "Tus guardados" : st.mode==="local" ? "En stock · 30% OFF" : st.mode==="order" ? "Productos por encargo" : "Todos los productos";
+  $("catTitle").textContent = st.nuevos ? "Nuevos ingresos" : st.favOnly ? "Tus guardados" : st.mode==="local" ? "En stock · 30% OFF" : "Todos los productos";
   $("catCount").textContent = `${lastList.length.toLocaleString("es-AR")} productos encontrados${st.brand?` · marca ${st.brand}`:""}`;
   $("clearAll").hidden = !(st.q || st.cat!=="Todas" || st.brand || st.favOnly || st.nuevos);
   $("qClear").hidden = !st.q;
@@ -729,7 +728,7 @@ function renderCart(){
     <article class="c-item">
       ${hasPic(x)?imgHTML(x):`<span class="ph">BZ</span>`}
       <div style="min-width:0;flex:1">
-        <span class="mini ${x.availability}">${x.availability==="local"?"En stock":"Por encargo"}</span>
+        <span class="mini ${x.availability}">${x.availability==="local"?"En stock":"Disponible"}</span>
         <h3>${esc(nice(x.name))}</h3>
         ${x.saleUnit?`<small>${esc(x.saleUnit)} por pedido</small>`:""}
         <strong>${x.price>0?money(x.price*x.quantity):"Consultar precio"}</strong>
@@ -748,9 +747,8 @@ function orderMsg(){
   const total = cart.reduce((a,x)=>a+x.price*x.quantity,0), pending = cart.some(x=>x.price<=0);
   const msg = ["Hola BZ, quiero consultar este pedido:", custName.trim()?`Nombre: ${custName.trim()}`:"", "",
     ...(loc.length?["🟢 EN STOCK (30% OFF)",...loc.map(line),""]:[]),
-    ...(ord.length?["🔵 PRODUCTOS POR ENCARGO",...ord.map(line),""]:[]),
+    ...(ord.length?["🔵 OTROS PRODUCTOS",...ord.map(line),""]:[]),
     `TOTAL ESTIMADO${pending?" (sin artículos a consultar)":""}: ${money(total)}`, "",
-    "Entiendo que los productos por encargo están sujetos a confirmación de disponibilidad y precio.",
     "Los colores y diseños se confirman según disponibilidad."].filter((l,i,a)=>l!=="" || a[i-1]!=="");
   return msg.join("\n");
 }
@@ -768,11 +766,11 @@ function openProduct(code){
     <div class="m-pic">${imgHTML(p)}<small>CÓDIGO: ${esc(p.code)}</small></div>
     <div class="m-body">
       <h2 id="pName">${esc(nice(p.name))}</h2>
-      <span class="badge ${p.availability}">${p.availability==="local"?"En stock":"Disponible por encargo"}</span>
+      <span class="badge ${p.availability}">${p.availability==="local"?"En stock":"Disponible"}</span>
       <span class="m-price">${priceHTML(p)}</span>${p.oldPrice?`<div class="box sale-box"><b>30%</b><div><strong>Descuento en todo lo que está en stock</strong><p>El precio ya tiene el 30% aplicado. Antes: ${money(p.oldPrice)}.</p></div></div>`:""}
       ${p.saleUnit?`<div class="box"><span style="font-size:1.4rem">📦</span><div><strong>Venta por ${esc(p.saleUnit.toLowerCase())}</strong><p>${esc(p.minimumOrder||"")}${p.unitPrice?` Valor de referencia: ${money(p.unitPrice)} por unidad.`:""}</p></div></div>`:""}
       <div class="m-acts">
-        <a class="btn btn-wa" href="${waLink(`Hola BZ, quiero este producto:\n• ${nice(p.name)} (cód. ${p.code}) — ${priceTxt(p)}${p.oldPrice?" (con 30% off)":""}${p.saleUnit?` · ${p.saleUnit}`:""}\n${p.availability==="local"?"En stock":"Por encargo"}`)}" target="_blank" rel="noopener">Quiero solo este producto</a>
+        <a class="btn btn-wa" href="${waLink(`Hola BZ, quiero este producto:\n• ${nice(p.name)} (cód. ${p.code}) — ${priceTxt(p)}${p.oldPrice?" (con 30% off)":""}${p.saleUnit?` · ${p.saleUnit}`:""}\n${p.availability==="local"?"En stock":"Disponible"}`)}" target="_blank" rel="noopener">Quiero solo este producto</a>
         <button class="btn btn-navy" type="button" data-add="${esc(p.code)}">Agregar al carrito</button>
         <div class="m-sub">
           <button class="btn btn-line" type="button" data-fav="${esc(p.code)}">${fav?"♥ Guardado":"♡ Guardar"}</button>
@@ -794,7 +792,7 @@ async function fileFrom(url, name){
 }
 // copia nombre, precio y el link directo al producto para pegarlo en WhatsApp o Instagram
 async function shareProduct(p){
-  const text = `${nice(p.name)} · ${priceTxt(p)}${p.oldPrice?" (30% off)":""} · ${p.availability==="local"?"En stock":"Disponible por encargo"}\n${SITE}#producto-${p.code}`;
+  const text = `${nice(p.name)} · ${priceTxt(p)}${p.oldPrice?" (30% off)":""} · ${p.availability==="local"?"En stock":"Disponible"}\n${SITE}#producto-${p.code}`;
   toast(await copy(text) ? "Datos del producto copiados" : "No se pudo copiar. Mandanos el código " + p.code);
 }
 
@@ -839,7 +837,7 @@ $("buyBtn").onclick = ()=>{
 if(window.BZTienda) BZTienda.init("libreria");
 renderCart();
 $("favN").textContent = favs.size;
-fetch("products.json?v=1796232422").then(r=>r.json()).then(list=>{
+fetch("products.json?v=1796408896").then(r=>r.json()).then(list=>{
   ALL = list.map(withOff).map(p=>({...p, _n:norm(p.name), _w:[...new Set(indexWords(p))]}));
   BYCODE = new Map(ALL.map(p=>[p.code,p]));
   cart = cart.map(x=>{ const p = BYCODE.get(x.code); return p ? {...x, name:p.name, price:p.price, sh:p.sh, si:p.si, availability:p.availability, saleUnit:p.saleUnit} : x; });
@@ -847,7 +845,7 @@ fetch("products.json?v=1796232422").then(r=>r.json()).then(list=>{
   const cats = ["Todas", ...[...new Set(ALL.map(p=>p.category))].sort((a,b)=>a==="Otros"?1:b==="Otros"?-1:a.localeCompare(b,"es"))];
   $("cats").innerHTML = cats.map(c=>`<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("");
   $("nLocal").textContent = ALL.filter(p=>p.availability==="local").length.toLocaleString("es-AR");
-  $("nOrder").textContent = ALL.filter(p=>p.availability==="order").length.toLocaleString("es-AR");
+  if($("nOrder")) $("nOrder").textContent = ALL.filter(p=>p.availability==="order").length.toLocaleString("es-AR");
   $("nAll").textContent = ALL.length.toLocaleString("es-AR");
   renderSale(); renderNuevos();
   render(); fromHash();
