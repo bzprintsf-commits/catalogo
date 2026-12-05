@@ -294,6 +294,7 @@ footer{padding-block:20px 120px}
 .off{position:absolute;right:8px;bottom:8px;background:var(--yellow);color:#151823;font-family:var(--f-display);font-size:1.05rem;line-height:1;padding:5px 7px;border-radius:8px;transform:rotate(4deg)}
 .nuevo{position:absolute;right:8px;top:8px;background:var(--blue);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px}
 .nstrip{color:var(--ink)}.nstrip p{color:var(--muted)}
+.card.agotado .pic{opacity:.55}
 .mode .tag{display:inline-block;margin-top:4px;background:var(--pink);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:6px}
 .box.sale-box{background:var(--pink);color:#fff}.box.sale-box p{color:#FFE3EC}.box.sale-box b{font-family:var(--f-display);font-weight:400;font-size:1.8rem;color:var(--yellow);line-height:1}
 
@@ -629,7 +630,7 @@ function filtered(){
       && (!st.nuevos || p.nuevo)
       && (!b || b.aliases.some(a => ` ${p._n} `.includes(` ${norm(a)} `))))
     .map((p,i)=>({p,i,s:score(p,st.q)})).filter(x=>x.s>=0)
-    .sort((a,b)=>b.s-a.s || a.i-b.i).map(x=>x.p);
+    .sort((a,b)=>agotado(a.p)-agotado(b.p) || b.s-a.s || a.i-b.i).map(x=>x.p);
 }
 // Las fotos vienen agrupadas en hojas de 5x5 (img/p/sNNN.jpg): sh = hoja, si = posición
 const GRID = 5, CELL = 240;
@@ -639,6 +640,7 @@ const imgHTML = p => hasPic(p)
   ? `<span class="spr" role="img" aria-label="${esc(nice(p.name))}" style="background-image:url(${sheetURL(p)});background-position:${(p.si%GRID)*25}% ${Math.floor(p.si/GRID)*25}%"></span>`
   : p.image ? `<img class="spr" src="${esc(p.image)}" alt="${esc(nice(p.name))}" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;width:calc(100% - 12px);height:calc(100% - 12px)" onerror="this.outerHTML='<span class=noimg><strong>BZ</strong><span>Sin imagen</span></span>'">`
   : `<span class="noimg"><strong>BZ</strong><span>Sin imagen</span></span>`;
+const agotado = p => !!(p && p.sinStock && p.availability!=="local");
 // recorta la foto de un producto de su hoja, para compartirla
 async function picBlob(p){
   if(!hasPic(p)) return null;
@@ -655,15 +657,15 @@ const priceHTML = p => priceTxt(p) + (p.oldPrice ? `<s>${money(p.oldPrice)}</s>`
 const statusTxt = p => p.availability==="local" ? "En stock" : "Por encargo";
 
 function cardHTML(p){
-  return `<article class="card" data-code="${esc(p.code)}">
-    <button class="pic" type="button" data-open="${esc(p.code)}" aria-label="Ver ${esc(nice(p.name))}">${imgHTML(p)}${p.availability==="local"?'<span class="status local">En stock</span>':""}${p.oldPrice?'<span class="off">-30%</span>':""}${p.nuevo?'<span class="nuevo">Nuevo</span>':""}</button>
+  return `<article class="card${agotado(p)?" agotado":""}" data-code="${esc(p.code)}">
+    <button class="pic" type="button" data-open="${esc(p.code)}" aria-label="Ver ${esc(nice(p.name))}">${imgHTML(p)}${p.availability==="local"?'<span class="status local">En stock</span>':""}${p.oldPrice?'<span class="off">-30%</span>':""}${p.nuevo?'<span class="nuevo">Nuevo</span>':""}${agotado(p)?'<span class="status" style="background:#5B6075;color:#fff">Sin stock</span>':""}</button>
     <div class="info">
       <small>Cód. ${esc(p.code)}</small>
       <h3><button type="button" data-open="${esc(p.code)}">${esc(nice(p.name))}</button></h3>
       <span class="price">${priceHTML(p)}</span>
       ${p.saleUnit?`<p class="pack"><b>${esc(p.saleUnit)}</b>${p.unitPrice?` · ${money(p.unitPrice)} por unidad`:""}</p>`:""}
       <div class="card-acts">
-        <button class="add" type="button" data-add="${esc(p.code)}">+ Agregar al pedido</button>
+        ${agotado(p)?'<button class="add" type="button" disabled style="background:var(--line);color:var(--muted);cursor:not-allowed">Sin stock</button>':`<button class="add" type="button" data-add="${esc(p.code)}">+ Agregar al pedido</button>`}
         <button class="share" type="button" data-share="${esc(p.code)}" aria-label="Compartir ${esc(nice(p.name))}" title="Compartir producto">↗ <span>Compartir</span></button>
       </div>
     </div>
@@ -708,6 +710,7 @@ $("brandList").addEventListener("click", e=>{ const b=e.target.closest("button")
 /* ===== CARRITO ===== */
 function saveCart(){ store.set("bz-pedido-tablet", cart); renderCart(); }
 function addToCart(p){
+  if(agotado(p)) return;
   const it = cart.find(x=>x.code===p.code);
   if(it) it.quantity++; else cart.push({code:p.code,name:p.name,price:p.price,sh:p.sh,si:p.si,availability:p.availability,saleUnit:p.saleUnit,quantity:1});
   saveCart();
@@ -771,7 +774,7 @@ function openProduct(code){
       ${p.saleUnit?`<div class="box"><span style="font-size:1.4rem">📦</span><div><strong>Venta por ${esc(p.saleUnit.toLowerCase())}</strong><p>${esc(p.minimumOrder||"")}${p.unitPrice?` Valor de referencia: ${money(p.unitPrice)} por unidad.`:""}</p></div></div>`:""}
       <div class="m-acts">
         <a class="btn btn-wa" href="${waLink(`Hola BZ, quiero este producto:\n• ${nice(p.name)} (cód. ${p.code}) — ${priceTxt(p)}${p.oldPrice?" (con 30% off)":""}${p.saleUnit?` · ${p.saleUnit}`:""}\n${p.availability==="local"?"En stock":"Disponible"}`)}" target="_blank" rel="noopener">Quiero solo este producto</a>
-        <button class="btn btn-navy" type="button" data-add="${esc(p.code)}">Agregar al carrito</button>
+        ${agotado(p)?'<button class="btn btn-line" type="button" disabled>Sin stock por ahora</button>':`<button class="btn btn-navy" type="button" data-add="${esc(p.code)}">Agregar al carrito</button>`}
         <div class="m-sub">
           <button class="btn btn-line" type="button" data-fav="${esc(p.code)}">${fav?"♥ Guardado":"♡ Guardar"}</button>
           <button class="btn btn-line" type="button" data-share="${esc(p.code)}">Copiar para compartir</button>
@@ -837,7 +840,7 @@ $("buyBtn").onclick = ()=>{
 if(window.BZTienda) BZTienda.init("libreria");
 renderCart();
 $("favN").textContent = favs.size;
-fetch("products.json?v=1796408896").then(r=>r.json()).then(list=>{
+fetch("products.json?v=1796440237").then(r=>r.json()).then(list=>{
   ALL = list.map(withOff).map(p=>({...p, _n:norm(p.name), _w:[...new Set(indexWords(p))]}));
   BYCODE = new Map(ALL.map(p=>[p.code,p]));
   cart = cart.map(x=>{ const p = BYCODE.get(x.code); return p ? {...x, name:p.name, price:p.price, sh:p.sh, si:p.si, availability:p.availability, saleUnit:p.saleUnit} : x; });
@@ -868,7 +871,7 @@ $("seeSale").onclick = seeSale;
 function renderNuevos(){
   const nu = ALL.filter(p=>p.nuevo);
   $("nNuevos").textContent = `${nu.length.toLocaleString("es-AR")} productos`;
-  $("nuevosStrip").innerHTML = nu.length ? nu.filter(p=>p.image||hasPic(p)).slice(0,24).map(cardHTML).join("") : "<p>Pronto vas a ver acá lo último que llegó.</p>";
+  $("nuevosStrip").innerHTML = nu.length ? nu.filter(p=>(p.image||hasPic(p)) && !agotado(p)).slice(0,24).map(cardHTML).join("") : "<p>Pronto vas a ver acá lo último que llegó.</p>";
   $("nuevos").hidden = !nu.length;
 }
 $("seeNuevos").onclick = ()=>{ $("q").value=""; update({mode:"all", cat:"Todas", brand:"", q:"", favOnly:false, nuevos:true}); scrollTo("catalogo"); };
