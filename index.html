@@ -678,9 +678,12 @@ function score(p, q){
   }
   return s;
 }
-const nice = s => s.replace(/^\*/,"").replace(/\s+/g," ").trim().toLocaleLowerCase("es-AR")
+const ABR = {jgos:"",cua:"Cuaderno",rep:"Repuesto",marc:"Marcadores","resalt.":"Resaltador",bolig:"Bolígrafo","lib.pint":"Libro para pintar",moc:"Mochila","nota-ad":"Notas adhesivas",carp:"Carpeta","carp*":"Carpeta",abr:"Abrochadora","sacap.":"Sacapuntas","portacosm.":"Portacosméticos","cinta/adh.":"Cinta adhesiva","lapiz/color":"Lápices de colores","señal-ad":"Señaladores adhesivos","lapiz/pasta":"Lápiz de pasta"};
+const CODE = /^(#+|=+|\([\d\/.\-]+\)|[\d\/.\-]{3,}|\d+\(\d+\)|[a-z]-?\d{3,})$/i;
+const prettify = s => { let w = s.replace(/^\*/,"").replace(/\s+/g," ").trim().split(" "); const k = w[0].toLowerCase(); if(k in ABR) w[0] = ABR[k]; w = w.filter(Boolean); while(w.length>2 && CODE.test(w[w.length-1])) w.pop(); return w.join(" ").replace(/\bimp\.\s?sud\.\s?|\bfree imp\.\s?/gi,"").replace(/\bc\//gi,"con ").replace(/\bp\//gi,"para ").replace(/\s+/g," ").trim(); };
+const nice = s => prettify(s).replace(/\s+/g," ").trim().toLocaleLowerCase("es-AR")
   .replace(/(^|[\s/.-])([a-záéíóúñ])/g,(m,a,b)=>a+b.toLocaleUpperCase("es-AR"))
-  .replace(/\bA4\b/gi,"A4").replace(/\bA5\b/gi,"A5").replace(/\bPvc\b/g,"PVC").replace(/\bBic\b/g,"BIC");
+  .replace(/\bA4\b/gi,"A4").replace(/\bA5\b/gi,"A5").replace(/\bPvc\b/g,"PVC").replace(/\bBic\b/g,"BIC").replace(/ (Con|Para|De|Del|Y|En|La|El|Los|Las) /g,m=>m.toLowerCase());
 const slug = s => norm(s).replace(/\s+/g,"-");
 
 /* ===== ESTADO ===== */
@@ -718,7 +721,7 @@ function filtered(){
       && (!st.nuevos || p.nuevo)
       && (!b || b.aliases.some(a => ` ${p._n} `.includes(` ${norm(a)} `))))
     .map((p,i)=>({p,i,s:score(p,st.q)})).filter(x=>x.s>=0)
-    .sort((a,b)=>agotado(a.p)-agotado(b.p) || b.s-a.s || a.i-b.i).map(x=>x.p);
+    .sort((a,b)=>agotado(a.p)-agotado(b.p) || b.s-a.s || (b.p.availability==="local")-(a.p.availability==="local") || (!!(b.p.image||hasPic(b.p)))-(!!(a.p.image||hasPic(a.p))) || a.i-b.i).map(x=>x.p);
 }
 // Las fotos vienen agrupadas en hojas de 5x5 (img/p/sNNN.jpg): sh = hoja, si = posición
 const GRID = 5, CELL = 240;
@@ -768,7 +771,7 @@ function render(){
   $("grid").innerHTML = show.length ? show.map(cardHTML).join("")
     : `<div class="empty" style="grid-column:1/-1"><h3>No encontramos ese producto</h3><p>Probá con menos palabras, un nombre parecido o la categoría del producto.</p><a class="btn btn-wa wa-dyn" href="${waLink("Hola BZ, estoy buscando: "+st.q)}" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>`;
   $("more").hidden = st.shown >= lastList.length;
-  $("catTitle").textContent = st.nuevos ? "Nuevos ingresos" : st.favOnly ? "Tus guardados" : st.mode==="local" ? "En stock · 30% OFF" : "Todos los productos";
+  $("catTitle").textContent = st.nuevos ? "Nuevos ingresos" : st.favOnly ? "Tus guardados" : st.mode==="local" ? "En stock · 30% OFF" : st.cat!=="Todas" ? st.cat : "Todos los productos";
   $("catCount").textContent = `${lastList.length.toLocaleString("es-AR")} productos encontrados${st.brand?` · marca ${st.brand}`:""}`;
   $("clearAll").hidden = !(st.q || st.cat!=="Todas" || st.brand || st.favOnly || st.nuevos);
   $("qClear").hidden = !st.q;
