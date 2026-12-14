@@ -329,7 +329,7 @@ footer{padding-block:20px 120px}
 <main id="inicio">
 <!-- Landing de campañas (?cat=juguetes | ?cat=libreria | utm_campaign con juguet/navidad/reyes/librer). La agrega build_tienda.js. -->
 <script>(function(){try{var u=new URLSearchParams(location.search),c=(u.get("cat")||"").toLowerCase(),k=((u.get("utm_campaign")||"")+" "+(u.get("utm_content")||"")).toLowerCase(),m="";
-if(/^jug/.test(c)||(!c&&/juguet|navidad|reyes/.test(k)))m="jug";else if(/^lib/.test(c)||(!c&&/librer|utiles|útiles|escolar/.test(k)))m="lib";
+if(/^jug/.test(c)||(!c&&(/juguet|navidad|reyes/.test(k)||/^#categoria-juguetes$/.test(location.hash))))m="jug";else if(/^lib/.test(c)||(!c&&/librer|utiles|útiles|escolar/.test(k)))m="lib";
 if(m)document.documentElement.setAttribute("data-land",m);}catch(e){}})();</script>
 <style>
 .ld{display:none}
@@ -973,6 +973,8 @@ $("sNext").onclick = ()=>$("saleStrip").scrollBy({left:400,behavior:"smooth"});
   const g = id => document.getElementById(id);
   const WAMSG = LAND==="lib" ? "Hola BZ, vengo por las ofertas de librería con 30% OFF." : "Hola BZ, vengo por los juguetes de Navidad y Reyes.";
   if(!LAND) return;
+  // los anuncios traen #categoria-juguetes: se saca para que la página no salte al catálogo y se vea primero la promo
+  if(/^#categoria-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
   document.querySelectorAll(".float-wa").forEach(a=>{ a.dataset.msg = WAMSG; a.href = waLink(WAMSG); });
 
   /* ---- hero ---- */
