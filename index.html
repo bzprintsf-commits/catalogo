@@ -325,7 +325,95 @@ footer{padding-block:20px 120px}
   </div>
 </header>
 
+<link rel="preload" href="products.json?v=1796851378" as="fetch" crossorigin="anonymous">
 <main id="inicio">
+<!-- Landing de campañas (?cat=juguetes | ?cat=libreria | utm_campaign con juguet/navidad/reyes/librer). La agrega build_tienda.js. -->
+<script>(function(){try{var u=new URLSearchParams(location.search),c=(u.get("cat")||"").toLowerCase(),k=((u.get("utm_campaign")||"")+" "+(u.get("utm_content")||"")).toLowerCase(),m="";
+if(/^jug/.test(c)||(!c&&/juguet|navidad|reyes/.test(k)))m="jug";else if(/^lib/.test(c)||(!c&&/librer|utiles|útiles|escolar/.test(k)))m="lib";
+if(m)document.documentElement.setAttribute("data-land",m);}catch(e){}})();</script>
+<style>
+.ld{display:none}
+html[data-land="jug"] .ld-jug,html[data-land="lib"] .ld-lib,html[data-land] .ld-any{display:block}
+html:not([data-land]) .ld-none{display:block}
+html[data-land] .hero-band{display:none}
+#marcas,#elegir,#catalogo,.foot{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.ld-hero{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:radial-gradient(90% 80% at 100% 0%,#C8102E 0%,transparent 60%),radial-gradient(80% 90% at 0% 100%,#0E6B3A 0%,transparent 62%),#0A0F2E;border-bottom:4px solid var(--yellow)}
+.ld-hero.lib{background:radial-gradient(90% 80% at 100% 0%,#3D5BFF 0%,transparent 60%),radial-gradient(80% 90% at 0% 100%,#E0245E 0%,transparent 62%),#0A0F2E}
+.ld-hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;background-image:radial-gradient(circle,#fff 1.2px,transparent 1.6px),radial-gradient(circle,#F7B500 1.4px,transparent 1.8px);background-size:46px 46px,73px 73px;background-position:0 0,20px 30px;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.ld-hero .wrap{padding-block:22px 24px}
+.ld-eye{display:inline-block;background:var(--yellow);color:#151823;font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.ld-hero h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:clamp(2.5rem,11vw,4.6rem);line-height:.95;margin:10px 0 6px;color:#fff}
+.ld-hero h1 em{font-style:normal;color:var(--yellow)}
+.ld-hero p{margin:0;color:#E6E8F2;font-size:1.05rem}
+.ld-cd{display:flex;gap:8px;align-items:stretch;margin:14px 0 6px;flex-wrap:wrap}
+.ld-cd .u{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:12px;min-width:62px;padding:6px 8px;text-align:center}
+.ld-cd b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.9rem;line-height:1;color:#fff}
+.ld-cd small{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#C9CDE0}
+.ld-cd .t{align-self:center;font-weight:700;color:var(--yellow);line-height:1.15;max-width:12ch}
+.ld-note{font-size:.92rem!important;color:#C9CDE0!important;margin-top:4px!important}
+.ld-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;max-width:640px}
+.ld-ctas .btn{flex:1 1 auto}
+.ld-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;max-width:820px}
+.ld-trust span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:8px 10px;font-size:.86rem;line-height:1.2;color:#ECEEF6}
+.ld-trust b{display:block;color:var(--yellow);font-size:.95rem}
+.ld-sec{padding:22px 0 8px}
+.ld-sec h2{margin-bottom:4px}
+.ld-sec .sub{margin:0 0 10px;color:var(--muted)}
+.ld-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.ld-chips::-webkit-scrollbar{display:none}
+.ld-more{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0 6px}
+.ld-few{position:absolute;left:8px;bottom:8px;background:var(--pink);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:6px}
+.ld-rib{background:linear-gradient(90deg,#C8102E,#0E6B3A);color:#fff;text-align:center;font-weight:700;font-size:.95rem}
+.ld-rib a{display:block;color:#fff;text-decoration:none;padding:9px 14px}
+.ld-rib a span{color:var(--yellow)}
+@media (max-width:760px){
+  .ld-trust{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .ld-trust span{font-size:.76rem;padding:7px}
+  .ld-hero .wrap{padding-block:14px 18px}
+  .ld-hero h1{font-size:2.35rem;margin:8px 0 4px}
+  .ld-hero p{font-size:.95rem}
+  .ld-cd{gap:6px;margin:10px 0 2px}
+  .ld-cd .u{min-width:0;flex:0 0 52px;padding:4px 4px}
+  .ld-cd b{font-size:1.45rem}
+  .ld-cd small{font-size:.6rem}
+  .ld-cd .t{font-size:.85rem}
+  .ld-ctas{margin-top:12px}
+  .ld-ctas #ldWa{display:none}
+  .ld-trust{margin-top:12px}
+}
+</style>
+<div class="ld ld-none ld-rib"><a href="?cat=juguetes">Navidad y Reyes: <span>30% OFF en juguetes en stock</span> · Ver juguetes →</a></div>
+<section class="ld ld-any ld-hero" id="ldHero" aria-label="Promoción">
+  <div class="wrap">
+    <span class="ld-eye" id="ldEye">Navidad y Reyes</span>
+    <h1 id="ldH1"><em>30% OFF</em> en juguetes en stock</h1>
+    <p id="ldLead">Regalos para todas las edades. Comprás online y lo recibís en tu casa o lo retirás en un Punto BZ.</p>
+    <div class="ld-cd" id="ldCd" hidden aria-live="off">
+      <div class="u"><b id="cdD">–</b><small>días</small></div><div class="u"><b id="cdH">–</b><small>horas</small></div><div class="u"><b id="cdM">–</b><small>min</small></div><div class="u"><b id="cdS">–</b><small>seg</small></div>
+      <span class="t">para Reyes (6/1)</span>
+    </div>
+    <p class="ld-note" id="ldNote">Pedí con tiempo: los envíos salen de lunes a viernes desde las 15 hs.</p>
+    <div class="ld-ctas">
+      <a class="btn btn-yellow" href="#ldSec" id="ldGo">Ver juguetes</a>
+      <a class="btn btn-wa" href="#" id="ldWa" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    </div>
+    <div class="ld-trust">
+      <span><b>Pago online</b>Mercado Pago o transferencia</span>
+      <span><b>Envío gratis</b>desde $20.000</span>
+      <span><b>Retiro sin cargo</b>en 9 Puntos BZ</span>
+    </div>
+  </div>
+</section>
+<section class="ld ld-any ld-sec" id="ldSec">
+  <div class="wrap">
+    <h2 id="ldTitle">Los más elegidos</h2>
+    <p class="sub" id="ldSub">Cargando productos…</p>
+    <nav class="ld-chips" id="ldChips" aria-label="Filtros rápidos"></nav>
+    <div class="grid" id="ldGrid"></div>
+    <div class="ld-more"><button class="btn btn-line" type="button" id="ldMore" hidden>Ver más</button><button class="btn btn-navy" type="button" id="ldAll">Ver todo en el catálogo</button></div>
+  </div>
+</section>
+
   <div class="hero-band"><span class="rip r1" aria-hidden="true"></span><span class="rip r2" aria-hidden="true"></span>
   <div class="wrap intro">
     <span class="eyebrow">Catálogo general BZ</span>
@@ -878,4 +966,95 @@ $("seeNuevos").onclick = ()=>{ $("q").value=""; update({mode:"all", cat:"Todas",
 $("sPrev").onclick = ()=>$("saleStrip").scrollBy({left:-400,behavior:"smooth"});
 $("sNext").onclick = ()=>$("saleStrip").scrollBy({left:400,behavior:"smooth"});
 </script>
+<script>
+/* ===== LANDING DE CAMPAÑAS (juguetes / librería). La agrega build_tienda.js después del script principal. ===== */
+(function(){
+  const LAND = document.documentElement.getAttribute("data-land") || "";
+  const g = id => document.getElementById(id);
+  const WAMSG = LAND==="lib" ? "Hola BZ, vengo por las ofertas de librería con 30% OFF." : "Hola BZ, vengo por los juguetes de Navidad y Reyes.";
+  if(!LAND) return;
+  document.querySelectorAll(".float-wa").forEach(a=>{ a.dataset.msg = WAMSG; a.href = waLink(WAMSG); });
 
+  /* ---- hero ---- */
+  g("ldWa").href = waLink(WAMSG);
+  if(LAND==="lib"){
+    g("ldHero").classList.add("lib");
+    g("ldEye").textContent = "Librería · Útiles";
+    g("ldH1").innerHTML = "<em>30% OFF</em> en librería en stock";
+    g("ldLead").textContent = "Útiles, cuadernos, escritura y arte: todo lo que tenemos en stock tiene 30% de descuento. Comprás online y lo recibís en tu casa o lo retirás en un Punto BZ.";
+    g("ldNote").hidden = true;
+    g("ldGo").textContent = "Ver ofertas";
+  } else {
+    const REYES = new Date("2027-01-06T00:00:00-03:00").getTime();
+    if(Date.now() < REYES){
+      g("ldCd").hidden = false;
+      const two = n => String(n).padStart(2,"0");
+      const tick = ()=>{ const ms = Math.max(0, REYES - Date.now()), s = Math.floor(ms/1000);
+        g("cdD").textContent = Math.floor(s/86400); g("cdH").textContent = two(Math.floor(s%86400/3600));
+        g("cdM").textContent = two(Math.floor(s%3600/60)); g("cdS").textContent = two(s%60); };
+      tick(); setInterval(tick, 1000);
+    } else { g("ldEye").textContent = "Juguetería"; }
+  }
+  g("ldGo").onclick = e=>{ e.preventDefault(); g("ldSec").scrollIntoView({behavior:"smooth", block:"start"}); };
+
+  /* ---- productos (cuando termina de cargar products.json) ---- */
+  const wait = setInterval(()=>{
+    if(ALL.length){ clearInterval(wait); productos(); }
+    else if(/No pudimos/.test(g("catCount").textContent)){ clearInterval(wait); g("ldSub").textContent = "No pudimos cargar los productos. Escribinos por WhatsApp y te ayudamos."; }
+  }, 120);
+  function productos(){
+  const STEP = 12;
+  const pic = p => hasPic(p) || p.image;
+  const has = re => p => re.test(" " + p._n + " ");
+  const PRICE = [
+    {id:"p20", t:"Hasta $20.000", f:p=>p.price<=20000},
+    {id:"p50", t:"$20.000 a $50.000", f:p=>p.price>20000 && p.price<=50000},
+    {id:"p99", t:"Más de $50.000", f:p=>p.price>50000}];
+  let base = [], chips = [];
+  if(LAND==="jug"){
+    base = ALL.filter(p=>p.category==="Juguetes");
+    chips = [
+      {id:"stock", t:"En stock · 30% OFF", f:p=>!!p.oldPrice},
+      {id:"bebe", t:"Bebés", f:has(/\b(baby|bebe|bebes|sonajero|mordillo|gimnasio|caminador|primeras formas|cubo prim|didactico 3 en 1)/)},
+      {id:"mesa", t:"Juegos de mesa y didácticos", f:has(/(didac|puzzle|rompecabeza|cartas|\boca\b|batalla naval|memoria|memotest|educa|einstein|science|cruzadas|mapa|domino|loteria|ajedrez|damas)/)},
+      {id:"arte", t:"Masas, arte y belleza", f:has(/(masa|plastilina|bijou|pulsera|mostacilla|manicura|maquillaje|\bunas\b|trenzador|moda|slime|collar)/)},
+      {id:"vehi", t:"Autos, pistas y vehículos", f:has(/(camion|\bauto|autito|pista|truck|tractor|excavadora|\btren\b|machines|marble|estac|bombero|race|\bmoto|avion|grua)/)},
+      {id:"aire", t:"Aire libre y deporte", f:has(/(pelota|arco gol|basquet|soga|inflable|bestway|futbol|buceo|pileta|blower|burbuj|x-shot|lanza|playa)/)},
+      {id:"bloq", t:"Bloques y construcción", f:has(/(bloque|blocks|constr|magnetic|encastre|ladrillo)/)},
+      ...PRICE];
+  } else {
+    base = ALL.filter(p=>p.oldPrice && p.category!=="Juguetes");
+    const cats = [...new Set(base.map(p=>p.category))].sort((a,b)=>a==="Otros"?1:b==="Otros"?-1:a.localeCompare(b,"es"));
+    chips = [...cats.map(c=>({id:"c-"+slug(c), t:c, f:p=>p.category===c})), ...PRICE];
+  }
+  // «Los más elegidos»: con foto, que se puedan comprar, primero lo que está en stock con 30% OFF y después por precio
+  base = base.filter(p=>pic(p) && !agotado(p) && p.price>0)
+    .sort((a,b)=>(!!b.oldPrice - !!a.oldPrice) || (hasPic(b)-hasPic(a)) || a.price-b.price);
+  chips = chips.filter(c=>base.filter(c.f).length >= 3);
+  let cur = "", shown = STEP;
+  const few = p => p.availability==="local" && p.localStock>0 && p.localStock<=3;
+  const card = p => { const h = cardHTML(p); if(!few(p)) return h;
+    const i = h.indexOf("</button>");
+    return h.slice(0,i) + `<span class="ld-few">${p.localStock===1?"Queda 1":`Quedan ${p.localStock}`}</span>` + h.slice(i); };
+  function paint(){
+    const c = chips.find(x=>x.id===cur), list = c ? base.filter(c.f) : base;
+    g("ldGrid").innerHTML = list.slice(0, shown).map(card).join("") || "<p>No hay productos con ese filtro.</p>";
+    g("ldMore").hidden = shown >= list.length;
+    g("ldMore").textContent = `Ver más (${(list.length-Math.min(shown,list.length)).toLocaleString("es-AR")})`;
+    g("ldSub").textContent = LAND==="jug"
+      ? `${list.length.toLocaleString("es-AR")} juguetes · los que tienen 30% OFF están en stock y salen ya`
+      : `${list.length.toLocaleString("es-AR")} productos en stock · el precio ya tiene el 30% aplicado`;
+    document.querySelectorAll("#ldChips .chip").forEach(b=>b.setAttribute("aria-pressed", b.dataset.ld===cur));
+  }
+  g("ldTitle").textContent = LAND==="jug" ? "Los más elegidos para regalar" : "Librería en stock con 30% OFF";
+  g("ldAll").textContent = LAND==="jug" ? "Ver todos los juguetes" : "Ver todas las ofertas";
+  g("ldChips").innerHTML = `<button class="chip" type="button" data-ld="">Todos</button>` + chips.map(c=>`<button class="chip" type="button" data-ld="${c.id}">${esc(c.t)}</button>`).join("");
+  g("ldChips").addEventListener("click", e=>{ const b = e.target.closest(".chip"); if(!b) return; cur = b.dataset.ld; shown = STEP; paint(); });
+  g("ldMore").onclick = ()=>{ shown += STEP; paint(); };
+  g("ldAll").onclick = ()=>{ g("q").value = "";
+    update(LAND==="jug" ? {mode:"all", cat:"Juguetes", brand:"", q:"", favOnly:false, nuevos:false} : {mode:"local", cat:"Todas", brand:"", q:"", favOnly:false, nuevos:false});
+    scrollTo("catalogo"); };
+  paint();
+  }
+})();
+</script>
