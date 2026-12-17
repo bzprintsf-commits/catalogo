@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cotizá la lista del cole · BZ</title>
+<meta name="description" content="Subí la lista de útiles del colegio y mirá al toque tres presupuestos de la lista completa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#F2F3F8;--paper:#fff;--ink:#151823;--muted:#5B6075;--line:#DCDFEA;--navy:#14215E;--blue:#3F51C9;--blue-soft:#E3E7FB;--yellow:#F7B500;--green:#1FA855;--green-soft:#DDF5E6;--green-ink:#126B35;--warn:#9A5B00;--warn-soft:#FFF1D6;
+--f-display:"Anton","Impact","Arial Narrow",sans-serif;--f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--f-body)}
+header{background:var(--navy);color:#fff;padding:22px 18px 26px}
+header .in,main{max-width:820px;margin:0 auto}
+.logo{font:700 14px var(--f-body);letter-spacing:.12em;opacity:.8}
+h1{font:400 clamp(30px,7vw,46px)/1.02 var(--f-display);margin:8px 0 8px;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--yellow)}
+header p{margin:0;opacity:.9;max-width:560px}
+main{padding:16px 14px 120px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+h2{font:400 22px/1.1 var(--f-display);text-transform:uppercase;margin:0 0 10px;color:var(--navy)}
+.steps{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap;font-size:14px}
+.steps span{background:rgba(255,255,255,.12);border-radius:99px;padding:4px 10px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 6px;font:600 15px var(--f-body);color:var(--muted);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue-soft);border-color:var(--blue);color:var(--navy)}
+.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted);cursor:pointer}
+.drop b{color:var(--navy)}
+textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:10px;padding:10px;font:15px var(--f-body)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 18px;font:700 16px var(--f-body);cursor:pointer;text-decoration:none}
+.btn-main{background:var(--navy);color:#fff;width:100%;margin-top:12px}
+.btn-wa{background:var(--green);color:#fff;width:100%}
+.btn-sec{background:var(--blue-soft);color:var(--navy)}
+.btn:disabled{opacity:.5;cursor:default}
+.files{font-size:14px;color:var(--muted);margin-top:8px}
+.err{background:#FDE7EE;color:#8A1538;border-radius:10px;padding:10px 12px;margin-top:10px}
+.wait{display:flex;gap:10px;align-items:center;color:var(--muted);margin-top:12px}
+.spin{width:20px;height:20px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt{border:2px solid var(--line);border-radius:12px;padding:10px 8px;background:#fff;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.opt[aria-pressed=true]{border-color:var(--navy);background:var(--blue-soft)}
+.opt small{display:block;color:var(--muted);font-size:12px;line-height:1.2}
+.opt b{display:block;font:400 clamp(19px,4.6vw,26px)/1.1 var(--f-display);margin:4px 0 0}
+.opt .off{display:block;color:var(--green-ink);font-weight:700;font-size:13px}
+.curso{display:flex;gap:10px;align-items:flex-start;background:var(--green-soft);border-radius:12px;padding:12px;margin:12px 0 0;cursor:pointer}
+.curso input{width:22px;height:22px;margin:2px 0 0;flex:none}
+.curso b{color:var(--green-ink)}
+.meta{color:var(--muted);font-size:14px;margin:0 0 10px}
+.it{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:58px 1fr auto;gap:4px 10px;align-items:start}
+.it:first-child{border-top:0}
+.it input.q{width:58px;border:1px solid var(--line);border-radius:8px;padding:7px 4px;text-align:center;font:600 16px var(--f-body)}
+.it .tx{font-weight:600;font-size:15px}
+.it .tx input{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit}
+.it select{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px;font:14px var(--f-body);background:#fff;margin-top:4px}
+.it .pr{font-weight:700;text-align:right;white-space:nowrap}
+.it .x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13px;padding:0;text-decoration:underline}
+.it .full{grid-column:2/4}
+.tag{display:inline-block;background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:1px 7px;font-size:13px;font-weight:700}
+.det{color:var(--muted);font-size:13px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:10px;margin-top:6px}
+.tot b{font:400 30px var(--f-display)}
+.small{font-size:13px;color:var(--muted)}
+label.f{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input.t{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:16px var(--f-body)}
+.stick{position:fixed;left:0;right:0;bottom:0;background:var(--navy);color:#fff;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:5}
+.stick b{font:400 24px var(--f-display)}
+.stick a{color:var(--yellow);font-weight:700}
+.demo{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="logo">BZ · LIBRERÍA ONLINE</div>
+  <h1>Cotizá la lista <em>del cole</em> en 1 minuto</h1>
+  <p>Subí el PDF o pegá el texto de la lista y te mostramos tres presupuestos de la lista completa. Después la confirmás por WhatsApp con una persona.</p>
+  <div class="steps"><span>1 · Subí la lista</span><span>2 · Revisala</span><span>3 · Pedila por WhatsApp</span></div>
+</div></header>
+
+<main>
+<section class="card" id="paso1">
+  <h2>1 · Tu lista</h2>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="false" data-k="txt">✍️ Texto</button>
+    <button role="tab" aria-selected="true" data-k="pdf">📄 PDF</button>
+    <button role="tab" aria-selected="false" data-k="img">📷 Foto</button>
+  </div>
+  <div data-p="img" hidden><div id="fotoIA" hidden><label class="drop"><input type="file" id="fImg" accept="image/*" multiple hidden><b>Sacá o elegí la foto</b><br>Si la lista tiene varias hojas, subí hasta 4 fotos.</label></div>
+    <div id="fotoWA" class="drop"><b>¿Tenés la lista en foto?</b><br>Mandala por WhatsApp y te la cotizamos nosotros.<br><a class="btn btn-wa" style="margin-top:10px" id="waFoto" href="#">Mandar la foto por WhatsApp</a><br><span class="small">¿Tenés el PDF o el texto? Usá las otras pestañas y la cotizás al toque.</span></div></div>
+  <div data-p="pdf"><label class="drop"><input type="file" id="fPdf" accept="application/pdf" hidden><b>Elegí el PDF de la lista</b><br>Hasta 10 páginas.</label></div>
+  <div data-p="txt" hidden><textarea id="fTxt" placeholder="Pegá acá la lista, un útil por renglón. Ej.:&#10;2 cuadernos tapa dura rayados 48 hojas&#10;1 caja de lápices de colores x12"></textarea></div>
+  <div class="files" id="files"></div>
+  <button class="btn btn-main" id="leer" disabled>Cotizar mi lista</button>
+  <div class="wait" id="wait" hidden><div class="spin"></div><span>Leyendo la lista… tarda unos segundos.</span></div>
+  <div class="err" id="err" hidden></div>
+  <div class="demo" id="demo" hidden></div>
+</section>
+
+<section id="res" hidden>
+  <div class="card">
+    <h2>2 · Elegí el presupuesto</h2>
+    <p class="meta" id="meta"></p>
+    <div class="opts" id="opts"></div>
+    <label class="curso"><input type="checkbox" id="curso"><span><b>Somos todo el curso</b><br>Si todo el curso hace la lista con BZ, tienen <b>25% OFF</b>. Lo confirmamos por WhatsApp.</span></label>
+  </div>
+  <div class="card">
+    <h2>Revisá tu lista</h2>
+    <p class="small">Corregí lo que haga falta: cantidad, qué es o qué producto querés. Lo que no tengamos queda <span class="tag">a confirmar</span> y lo vemos por WhatsApp.</p>
+    <div id="items"></div>
+    <button class="btn btn-sec" id="add" style="margin-top:8px">+ Agregar un útil</button>
+    <div class="tot"><span id="totLbl">Total estimado</span><b id="tot">$0</b></div>
+    <div class="small" id="totOff"></div>
+    <p class="small" id="fecha"></p>
+  </div>
+  <div class="card" id="paso3">
+    <h2>3 · Pedila por WhatsApp</h2>
+    <p class="small">Te atiende una persona: confirma stock, precio y cómo te llega. Entregamos por envío o en un Punto BZ.</p>
+    <label class="f" for="nom">Tu nombre (opcional)</label>
+    <input class="t" id="nom" autocomplete="given-name" maxlength="60">
+    <label class="f" for="col">Colegio y grado (opcional)</label>
+    <input class="t" id="col" maxlength="100">
+    <button class="btn btn-wa" id="pedir" style="margin-top:14px">Pedir por WhatsApp</button>
+    <div class="err" id="err2" hidden></div>
+    <p class="small" id="hecho" hidden></p>
+  </div>
+</section>
+</main>
+<div class="stick" id="stick" hidden><span id="stLbl">Media</span><b id="stTot">$0</b><a href="#paso3">Pedir ↓</a></div>
+
+<script>
+(function(){try{var q=new URLSearchParams(location.search),s=q.get('utm_source'),c=q.get('utm_campaign'),a=q.get('utm_content'),fb=q.get('fbclid');if(s||c||fb)localStorage.setItem('bz-origen',JSON.stringify({v:[s||'meta',c,a].filter(Boolean).join(' · '),t:Date.now()}))}catch(e){}})();
+function origen(){try{var o=JSON.parse(localStorage.getItem('bz-origen')||'null');return o&&Date.now()-o.t<30*864e5?o.v:''}catch(e){return ''}}
+
+var QS=new URLSearchParams(location.search);
+var API=QS.get('api')||'https://script.google.com/macros/s/AKfycbzfCmaFBx8oW39Ky4eg3Fz92gktO4IFFY5h47lJ849GJoH9nqg4OLRGqhppUuGgdwykeQ/exec';
+var CAT='https://bzprintsf-commits.github.io/catalogo/';
+var WA='5493426128483';
+var OFF=0.25;
+var IA=QS.get('ia')==='1'; // la IA (fotos) se prende cuando haya crédito en Anthropic; texto y PDF se leen acá, sin costo
+var NIV=[['eco','Económica'],['med','Media'],['alta','Alta']];
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return '$'+Math.round(n).toLocaleString('es-AR')};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+var TIPOS=[],BYT={},PRODS=[],FECHA='',st={kind:'pdf',imgs:[],pdf:null,items:[],nivel:'med',curso:false,meta:{}};
+
+async function api(fn,args){
+  var r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})});
+  var j=await r.json(); if(!j.ok) throw new Error(j.error||'Error'); return j.data;
+}
+
+/* ---------- catálogo: productos de El Once con stock y tipos ---------- */
+async function cargar(){
+  var [t,p]=await Promise.all([fetch('tipos.json',{cache:'no-cache'}).then(function(r){return r.json()}),
+    fetch(CAT+'products.json?v='+new Date().toISOString().slice(0,10)).then(function(r){FECHA=r.headers.get('last-modified')||'';return r.json()})]);
+  window.REGLAS=t.reglas; TIPOS=t.tipos; var EX=new Set(t.excluir||[]); PRODS=p.filter(function(x){return !x.sinStock&&x.price>0&&!EX.has(String(x.code))}); PRODS.forEach(function(x){BYC[x.code]=x});
+  TIPOS.forEach(function(ti){
+    var inc=new RegExp(ti.inc,'i'),exc=ti.exc?new RegExp(ti.exc,'i'):null,max=ti.max||1e12;
+    ti.c=PRODS.filter(function(x){return inc.test(x.name)&&!(exc&&exc.test(x.name))&&!(ti.uni&&x.unitsPerPack>1)&&x.price<=max})
+      .sort(function(a,b){return a.price-b.price});
+    BYT[ti.id]=ti;
+  });
+  var d=FECHA?new Date(FECHA):new Date(); if(isNaN(d)) d=new Date();
+  $('fecha').textContent='Precios al '+d.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'})+', sujetos a la lista de El Once. Stock y precio final se confirman por WhatsApp.';
+}
+// candidatos de un ítem: los del tipo, y si la lista pide un número (x12, 48 hojas, 20 cm) se prefieren los que lo tienen
+function cands(it){
+  var ti=BYT[it.tipo]; if(!ti) return [];
+  var c=ti.c, n=+it.num;
+  if(n>0){var re=new RegExp('x ?'+n+'(?!\\d)|N[°º§]? ?0?'+n+'(?![\\d])|(^|[^\\d/])'+n+' ?(h|cm|u|gr|ml|mm|col)(?![a-z])','i');
+    var f=c.filter(function(x){return re.test(x.name)}); if(f.length) c=f;}
+  return c;
+}
+function uds(it){ var ti=BYT[it.tipo]; return ti&&ti.div?Math.ceil(it.cant/ti.div):it.cant; }
+function pick(c,niv){ if(!c.length) return null; var n=c.length;
+  return niv==='eco'?c[0]:niv==='med'?c[Math.floor((n-1)/2)]:c[Math.min(n-1,Math.floor(n*0.85))]; }
+var BYC={};
+function prodItem(it){ if(it.code&&BYC[it.code]) return BYC[it.code]; return pick(cands(it),st.nivel==='pers'?'med':st.nivel); }
+function totalNivel(niv){ var t=0,conf=0; st.items.forEach(function(it){ var p=pick(cands(it),niv); if(p) t+=p.price*uds(it); else conf++; }); return {t:t,conf:conf}; }
+
+/* ---------- lector sin IA: texto o PDF ---------- */
+var NUMS={un:1,una:1,uno:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,doce:12};
+function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/n\s*[°º.]\s*/g,'n ').replace(/\s+/g,' ').trim();}
+function leerTexto(txt){
+  var REG=(window.REGLAS||[]).map(function(r){return [new RegExp(r[0]),r[1]]});
+  var curso='',colegio='',items=[];
+  var m=norm(txt).match(/sala de \d|\d+ ?(°|º|er|ro|do|to|vo|no|mo)? ?(grado|ano)\b/); if(m) curso=m[0].replace(/ano$/,'año');
+  txt.split(/\n|;|•|·|\u2022/).forEach(function(l){
+    var raw=l.replace(/^[\s\-*–—>]+/,'').trim(); if(!raw) return;
+    var n=norm(raw);
+    if(!colegio&&/\b(escuela|colegio|jardin|instituto|liceo)\b/.test(n)){ colegio=raw.split(/[-–—|]/)[0].trim().slice(0,80); }
+    n=n.replace(/^[a-z ]{2,25}: /,''); raw=raw.replace(/^[^:\d]{2,25}:\s*/,'');
+    var cant=1,q=n.match(/^(\d{1,3})\b\s*(x\s)?/)||n.match(/^(un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce)\b/);
+    if(q){ cant=+q[1]||NUMS[q[1]]||1; n=n.slice(q[0].length).trim(); raw=raw.replace(/^\s*\S+\s*/,''); }
+    var tipo='otro'; for(var i=0;i<REG.length;i++) if(REG[i][0].test(n)){tipo=REG[i][1];break;}
+    if(tipo==='otro'&&(!q&&(/:$/.test(raw)||raw===raw.toUpperCase()||/lista|materiales|utiles|ciclo|curso/.test(n))||n.length<3)) return; // títulos
+    var num=0,k=n.match(/x ?(\d{1,3})\b/)||n.match(/(\d{1,4}) ?(hojas|hs|h\b|cm|colores|gr|g\b|ml)/)||n.match(/\bn ?(\d{1,2})\b/);
+    if(k) num=+k[1];
+    items.push({texto:raw.slice(0,120),cantidad:Math.min(cant,200),tipo:tipo,num:num,detalle:''});
+  });
+  if(!items.length) throw new Error('No encontramos útiles en el texto. Escribí un útil por renglón.');
+  return {es_lista:true,colegio:colegio,curso:curso,items:items.slice(0,150)};
+}
+function cargarScript(src){return new Promise(function(ok,ko){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){ko(new Error('No pudimos abrir el lector de PDF.'))};document.head.appendChild(s);});}
+async function textoPDF(b64){
+  var V='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  if(!window.pdfjsLib){ await cargarScript(V+'pdf.min.js'); pdfjsLib.GlobalWorkerOptions.workerSrc=V+'pdf.worker.min.js'; }
+  var bin=atob(b64),u=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+  var doc=await pdfjsLib.getDocument({data:u}).promise, out=[];
+  for(var p=1;p<=Math.min(doc.numPages,10);p++){
+    var tc=await (await doc.getPage(p)).getTextContent(), y=null, linea='';
+    tc.items.forEach(function(it){ var yy=Math.round(it.transform[5]); if(y!==null&&Math.abs(yy-y)>3){out.push(linea);linea='';} linea+=(linea&&!/\s$/.test(linea)?' ':'')+it.str; y=yy; if(it.hasEOL){out.push(linea);linea='';y=null;} });
+    out.push(linea);
+  }
+  // renglones cortados por el ancho de la hoja: se pegan al anterior si este no terminó y el siguiente sigue en minúscula
+  var lin=[]; out.forEach(function(l){ l=l.trim(); if(!l) return; var prev=lin[lin.length-1];
+    if(prev&&!/[.;:!?]$/.test(prev)&&/^[a-záéíóúñü(]/.test(l)) lin[lin.length-1]=prev+' '+l; else lin.push(l); });
+  var t=lin.join('\n').trim();
+  if(t.replace(/\s/g,'').length<15) throw new Error('Ese PDF es una imagen escaneada y no lo podemos leer. Mandalo por WhatsApp o pegá el texto.');
+  return t;
+}
+
+/* ---------- paso 1: archivo ---------- */
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){
+  st.kind=b.dataset.k; document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+  document.querySelectorAll('[data-p]').forEach(function(p){p.hidden=p.dataset.p!==st.kind}); listo();}});
+function listo(){ var ok=st.kind==='img'?st.imgs.length:st.kind==='pdf'?!!st.pdf:$('fTxt').value.trim().length>10;
+  $('leer').disabled=!ok;
+  $('files').textContent=st.kind==='img'&&st.imgs.length?st.imgs.length+' foto'+(st.imgs.length>1?'s':'')+' lista'+(st.imgs.length>1?'s':''):st.kind==='pdf'&&st.pdf?'PDF listo':''; }
+$('fTxt').oninput=listo;
+function achicar(file){ return new Promise(function(ok,ko){ var img=new Image(),u=URL.createObjectURL(file);
+  img.onload=function(){ var m=1568,w=img.width,h=img.height,k=Math.min(1,m/Math.max(w,h)); var cv=document.createElement('canvas');
+    cv.width=Math.round(w*k); cv.height=Math.round(h*k); cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    URL.revokeObjectURL(u); ok(cv.toDataURL('image/jpeg',0.85).split(',')[1]); };
+  img.onerror=function(){ko(new Error('No pudimos abrir la foto.'))}; img.src=u; }); }
+$('fImg').onchange=async function(e){ var fs=[].slice.call(e.target.files,0,4); st.imgs=[];
+  for(var f of fs){ try{ st.imgs.push(await achicar(f)); }catch(er){ err(er.message); } } listo(); };
+$('fPdf').onchange=function(e){ var f=e.target.files[0]; if(!f) return; if(f.size>8e6){err('El PDF pesa mucho (máx. 8 MB).');return;}
+  var r=new FileReader(); r.onload=function(){ st.pdf=String(r.result).split(',')[1]; listo(); }; r.readAsDataURL(f); };
+function err(m,id){ var e=$(id||'err'); e.textContent=m; e.hidden=!m; }
+
+$('leer').onclick=async function(){
+  err(''); $('leer').disabled=true; $('wait').hidden=false;
+  try{
+    if(IA){
+      var a={kind:st.kind,tipos:TIPOS.map(function(t){return {id:t.id,n:t.n}})};
+      a.data=st.kind==='img'?st.imgs:st.kind==='pdf'?st.pdf:$('fTxt').value;
+      mostrar(await api('listaExtraer',[a]));
+    } else mostrar(leerTexto(st.kind==='pdf'?await textoPDF(st.pdf):$('fTxt').value));
+  }catch(e){ err(e.message+(/WhatsApp/.test(e.message)?'':' Si preferís, mandanos la lista por WhatsApp.')); }
+  $('leer').disabled=false; $('wait').hidden=true;
+};
+
+/* ---------- paso 2: resultado ---------- */
+function mostrar(r){
+  st.meta={colegio:r.colegio||'',curso:r.curso||''};
+  st.items=r.items.map(function(x){return {texto:x.texto,cant:Math.max(1,x.cantidad||1),tipo:BYT[x.tipo]?x.tipo:'otro',num:x.num||0,detalle:x.detalle||'',code:null}});
+  st.nivel='med'; $('res').hidden=false; $('stick').hidden=false;
+  $('col').value=[r.colegio,r.curso].filter(Boolean).join(' · ');
+  var conf=st.items.filter(function(i){return !cands(i).length}).length;
+  $('meta').textContent='Encontramos '+st.items.length+' útiles'+(r.curso?' · '+r.curso:'')+(r.colegio?' · '+r.colegio:'')+(conf?' · '+conf+' a confirmar':'')+'.';
+  pintar(); $('res').scrollIntoView({behavior:'smooth'});
+}
+function pintar(){
+  // opciones
+  $('opts').innerHTML=NIV.map(function(n){ var t=totalNivel(n[0]);
+    return '<button class="opt" aria-pressed="'+(st.nivel===n[0])+'" data-n="'+n[0]+'"><small>'+n[1]+'</small><b>'+fmt(st.curso?t.t*(1-OFF):t.t)+'</b>'+
+      (st.curso?'<span class="off">25% OFF curso</span><small><s>'+fmt(t.t)+'</s></small>':'')+(t.conf?'<small>+ '+t.conf+' a confirmar</small>':'')+'</button>'; }).join('');
+  if(st.nivel==='pers') $('opts').insertAdjacentHTML('beforeend','<small class="small" style="grid-column:1/4">Elegiste productos a mano (presupuesto personalizado).</small>');
+  $('opts').querySelectorAll('.opt').forEach(function(b){b.onclick=function(){ st.nivel=b.dataset.n; st.items.forEach(function(i){i.code=null}); pintar(); }});
+  // ítems
+  var opTipos='<option value="otro">— No está en la lista / otro —</option>'+TIPOS.map(function(t){return '<option value="'+t.id+'">'+esc(t.n)+'</option>'}).join('');
+  $('items').innerHTML=st.items.map(function(it,i){
+    var c=cands(it), p=prodItem(it), sub=p?p.price*uds(it):0;
+    var sel=c.length?'<select data-i="'+i+'" class="pp">'+c.slice(0,60).map(function(x){return '<option value="'+x.code+'"'+(p&&x.code===p.code?' selected':'')+'>'+esc(x.name)+' · '+fmt(x.price)+'</option>'}).join('')+'</select>':'';
+    return '<div class="it"><input class="q" type="number" min="1" max="500" value="'+it.cant+'" data-i="'+i+'" aria-label="Cantidad">'+
+      '<div><div class="tx"><input value="'+esc(it.texto)+'" data-i="'+i+'" class="tt" aria-label="Útil"></div>'+
+      (it.detalle?'<div class="det">Pide: '+esc(it.detalle)+'</div>':'')+(BYT[it.tipo]&&BYT[it.tipo].div?'<div class="det">Viene en paquete: '+uds(it)+' paquete'+(uds(it)>1?'s':'')+'</div>':'')+
+      '<select data-i="'+i+'" class="ty" aria-label="Qué es">'+opTipos.replace('value="'+it.tipo+'"','value="'+it.tipo+'" selected')+'</select>'+sel+'</div>'+
+      '<div class="pr">'+(p?fmt(sub):'<span class="tag">a confirmar</span>')+'<br><button class="x" data-i="'+i+'">quitar</button></div></div>';
+  }).join('')||'<p class="small">La lista está vacía.</p>';
+  var box=$('items');
+  box.querySelectorAll('.q').forEach(function(e){e.onchange=function(){st.items[e.dataset.i].cant=Math.max(1,Math.min(500,parseInt(e.value)||1)); pintar();}});
+  box.querySelectorAll('.tt').forEach(function(e){e.onchange=function(){st.items[e.dataset.i].texto=e.value}});
+  box.querySelectorAll('.ty').forEach(function(e){e.onchange=function(){var it=st.items[e.dataset.i]; it.tipo=e.value; it.code=null; it.num=0; pintar();}});
+  box.querySelectorAll('.pp').forEach(function(e){e.onchange=function(){ fijarActual(); st.items[e.dataset.i].code=e.value; st.nivel='pers'; pintar();}});
+  box.querySelectorAll('.x').forEach(function(e){e.onclick=function(){st.items.splice(+e.dataset.i,1); pintar();}});
+  // total
+  var t=0,conf=0; st.items.forEach(function(it){var p=prodItem(it); if(p) t+=p.price*uds(it); else conf++;});
+  st.total=t; st.conf=conf;
+  $('tot').textContent=fmt(st.curso?t*(1-OFF):t);
+  $('totLbl').textContent=st.curso?'Total estimado con 25% OFF':'Total estimado';
+  $('totOff').textContent=(st.curso?'Sin descuento: '+fmt(t)+'. ':'')+(conf?conf+' útil'+(conf>1?'es':'')+' a confirmar por WhatsApp (no está'+(conf>1?'n':'')+' sumado'+(conf>1?'s':'')+').':'');
+  $('stLbl').textContent=st.nivel==='pers'?'Personalizado':NIV.find(function(n){return n[0]===st.nivel})[1];
+  $('stTot').textContent=$('tot').textContent;
+}
+// al cambiar un producto a mano, se congela lo que se estaba viendo en los demás ítems
+function fijarActual(){ if(st.nivel==='pers') return; st.items.forEach(function(it){ if(!it.code){ var p=pick(cands(it),st.nivel); if(p) it.code=p.code; } }); }
+$('curso').onchange=function(){st.curso=this.checked; pintar();};
+$('add').onclick=function(){ st.items.push({texto:'',cant:1,tipo:'otro',num:0,detalle:'',code:null}); pintar();
+  var t=$('items').querySelectorAll('.tt'); t[t.length-1].focus(); };
+
+/* ---------- paso 3: pedir ---------- */
+$('pedir').onclick=async function(){
+  err('','err2'); var b=$('pedir'); b.disabled=true; b.textContent='Guardando tu lista…';
+  try{
+    var niv=st.nivel==='pers'?'Personalizada':NIV.find(function(n){return n[0]===st.nivel})[1];
+    var items=st.items.map(function(it){var p=prodItem(it); return {texto:it.texto||(BYT[it.tipo]||{}).n||'',tipo:it.tipo,cant:uds(it),code:p?p.code:null}});
+    var r=await api('listaPedir',[{nombre:$('nom').value,colegio:$('col').value,opcion:niv,curso:st.curso,anuncio:origen(),items:items}]);
+    var msg='Hola BZ! Quiero pedir la lista escolar *'+r.id+'*'+($('col').value?' ('+$('col').value+')':'')+'.\n'+
+      'Opción: '+niv+' · '+items.length+' útiles · total estimado '+fmt(r.total)+(r.conf?' + '+r.conf+' a confirmar':'')+'.'+
+      (st.curso?'\nSomos todo el curso (25% OFF).':'')+($('nom').value?'\nSoy '+$('nom').value+'.':'');
+    var url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+    $('hecho').hidden=false; $('hecho').innerHTML='Listo, tu lista quedó guardada con el código <b>'+r.id+'</b>. Si WhatsApp no se abrió, <a href="'+url+'">tocá acá</a>.';
+    b.textContent='Abriendo WhatsApp…'; location.href=url;
+  }catch(e){ err(e.message,'err2'); b.textContent='Pedir por WhatsApp'; }
+  b.disabled=false;
+};
+
+/* ---------- arranque ---------- */
+if(IA){ $('fotoIA').hidden=false; $('fotoWA').hidden=true; }
+$('waFoto').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola BZ! Les mando la foto de la lista escolar para que me la coticen.');
+cargar().catch(function(){err('No pudimos cargar los precios. Recargá la página.');});
+</script>
+</body>
+</html>
