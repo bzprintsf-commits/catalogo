@@ -363,9 +363,20 @@ html[data-land] .hero-band{display:none}
 .ld-chips::-webkit-scrollbar{display:none}
 .ld-more{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0 6px}
 .ld-few{position:absolute;left:8px;bottom:8px;background:var(--pink);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:6px}
-.ld-rib{background:linear-gradient(90deg,#C8102E,#0E6B3A);color:#fff;text-align:center;font-weight:700;font-size:.95rem}
-.ld-rib a{display:block;color:#fff;text-decoration:none;padding:9px 14px}
-.ld-rib a span{color:var(--yellow)}
+.ld-rib{background:radial-gradient(90% 120% at 100% 0%,#C8102E 0%,transparent 60%),radial-gradient(80% 120% at 0% 100%,#0E6B3A 0%,transparent 65%),#0A0F2E;border-bottom:4px solid var(--yellow)}
+.ld-rib a{display:flex;align-items:center;gap:14px;max-width:1100px;margin:0 auto;padding:16px 16px;color:#fff;text-decoration:none}
+.ld-rib .rb-ic{flex:0 0 auto;font-size:2.4rem;line-height:1}
+.ld-rib .rb-tx{flex:1 1 auto;min-width:0}
+.ld-rib .rb-ey{display:inline-block;background:var(--yellow);color:#151823;font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.ld-rib .rb-h{display:block;font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:clamp(1.6rem,6.5vw,2.6rem);line-height:1;margin-top:6px}
+.ld-rib .rb-h em{font-style:normal;color:var(--yellow)}
+.ld-rib .rb-bt{flex:0 0 auto;background:var(--yellow);color:#151823;font-weight:800;font-size:1.05rem;padding:13px 20px;border-radius:12px;box-shadow:0 4px 0 rgba(0,0,0,.25);white-space:nowrap}
+.ld-rib a:hover .rb-bt,.ld-rib a:focus-visible .rb-bt{filter:brightness(1.06);transform:translateY(-1px)}
+@media (max-width:760px){
+  .ld-rib a{flex-wrap:wrap;gap:10px;padding:14px 14px 16px}
+  .ld-rib .rb-ic{font-size:2rem}
+  .ld-rib .rb-bt{flex:1 1 100%;text-align:center;font-size:1.1rem;padding:14px}
+}
 @media (max-width:760px){
   .ld-trust{grid-template-columns:1fr 1fr 1fr;gap:6px}
   .ld-trust span{font-size:.76rem;padding:7px}
@@ -382,7 +393,7 @@ html[data-land] .hero-band{display:none}
   .ld-trust{margin-top:12px}
 }
 </style>
-<div class="ld ld-none ld-rib"><a href="?cat=juguetes">Navidad y Reyes: <span>30% OFF en juguetes en stock</span> · Ver juguetes →</a></div>
+<div class="ld ld-none ld-rib"><a href="?cat=juguetes" aria-label="Navidad y Reyes: 30% OFF en juguetes en stock. Ver juguetes"><span class="rb-ic" aria-hidden="true">🎁</span><span class="rb-tx"><span class="rb-ey">Navidad y Reyes</span><span class="rb-h"><em>30% OFF</em> en juguetes en stock</span></span><span class="rb-bt">Ver juguetes →</span></a></div>
 <section class="ld ld-any ld-hero" id="ldHero" aria-label="Promoción">
   <div class="wrap">
     <span class="ld-eye" id="ldEye">Navidad y Reyes</span>
