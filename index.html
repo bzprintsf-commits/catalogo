@@ -325,7 +325,7 @@ footer{padding-block:20px 120px}
   </div>
 </header>
 
-<link rel="preload" href="products.json?v=1796851378" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="products.json?v=1797516105" as="fetch" crossorigin="anonymous">
 <main id="inicio">
 <!-- Landing de campañas (?cat=juguetes | ?cat=libreria | utm_campaign con juguet/navidad/reyes/librer). La agrega build_tienda.js. -->
 <script>(function(){try{var u=new URLSearchParams(location.search),c=(u.get("cat")||"").toLowerCase(),k=((u.get("utm_campaign")||"")+" "+(u.get("utm_content")||"")).toLowerCase(),m="";
@@ -942,7 +942,7 @@ $("buyBtn").onclick = ()=>{
 if(window.BZTienda) BZTienda.init("libreria");
 renderCart();
 $("favN").textContent = favs.size;
-fetch("products.json?v=1796851378").then(r=>r.json()).then(list=>{
+fetch("products.json?v=1797516105").then(r=>r.json()).then(list=>{
   ALL = list.map(withOff).map(p=>({...p, _n:norm(p.name), _w:[...new Set(indexWords(p))]}));
   BYCODE = new Map(ALL.map(p=>[p.code,p]));
   cart = cart.map(x=>{ const p = BYCODE.get(x.code); return p ? {...x, name:p.name, price:p.price, sh:p.sh, si:p.si, availability:p.availability, saleUnit:p.saleUnit} : x; });
