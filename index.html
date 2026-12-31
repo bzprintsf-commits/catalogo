@@ -334,7 +334,7 @@ if(/^(esc|jug|kit)/.test(c)||(!c&&(/escolar|lista|clases|juguet|navidad|reyes/.t
 if(m)document.documentElement.setAttribute("data-land",m);}catch(e){}})();</script>
 <style>
 .ld{display:none}
-html[data-land="esc"] .ld-esc,html:not([data-land]) .ld-esc,html[data-land] .ld-any{display:block}
+.ld-esc,html[data-land] .ld-any{display:block}
 html:not([data-land]) .ld-none{display:block}
 html[data-land] .hero-band{display:none}
 #marcas,#elegir,#catalogo,.foot{content-visibility:auto;contain-intrinsic-size:auto 900px}
@@ -1044,10 +1044,10 @@ $("sNext").onclick = ()=>$("saleStrip").scrollBy({left:400,behavior:"smooth"});
     {id:"p50", t:"$20.000 a $50.000", f:p=>p.price>20000 && p.price<=50000},
     {id:"p99", t:"Más de $50.000", f:p=>p.price>50000}];
   let base = [], chips = [];
+  const kits = ALL.filter(p=>p.kit);
+  g("ldKits").hidden = !kits.length;
+  g("ldKitGrid").innerHTML = kits.map(k=>`<article class="ld-kit"><div class="ph"><img src="${esc(k.image)}" alt="Productos del ${esc(nice(k.name))}" loading="lazy">${k.oldPrice?`<b>-${offPct(k)}%</b>`:""}</div><div class="bd"><h3>${esc(nice(k.name))}</h3><div class="pr">${priceHTML(k)}</div><ul>${(k.items||[]).map(i=>`<li>${esc(i)}</li>`).join("")}</ul>${agotado(k)?'<button class="btn btn-line" type="button" disabled>Sin stock por ahora</button>':`<button class="btn btn-navy" type="button" data-add="${esc(k.code)}">Agregar al carrito</button>`}</div></article>`).join("");
   if(LAND==="esc"){
-    const kits = ALL.filter(p=>p.kit);
-    g("ldKits").hidden = !kits.length;
-    g("ldKitGrid").innerHTML = kits.map(k=>`<article class="ld-kit"><div class="ph"><img src="${esc(k.image)}" alt="Productos del ${esc(nice(k.name))}" loading="lazy">${k.oldPrice?`<b>-${offPct(k)}%</b>`:""}</div><div class="bd"><h3>${esc(nice(k.name))}</h3><div class="pr">${priceHTML(k)}</div><ul>${(k.items||[]).map(i=>`<li>${esc(i)}</li>`).join("")}</ul>${agotado(k)?'<button class="btn btn-line" type="button" disabled>Sin stock por ahora</button>':`<button class="btn btn-navy" type="button" data-add="${esc(k.code)}">Agregar al carrito</button>`}</div></article>`).join("");
     base = ALL.filter(p=>p.grupo && p.oldPrice);
     chips = [["mochilas","Mochilas"],["cartucheras","Cartucheras"],["luncheras","Luncheras"],["colores","Colores y pinturas"]]
       .map(([id,t])=>({id, t, f:p=>p.grupo===id})).concat(PRICE);
