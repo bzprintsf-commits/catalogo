@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Librería, útiles y juguetería de BZ Print: comprá online y retirá en un punto BZ o recibilo en tu casa.">
+<meta name="description" content="Librería, útiles y kits escolares de BZ Print: comprá online y retirá en un punto BZ o recibilo en tu casa.">
 <title>Catálogo BZ · Librería online</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -295,6 +295,7 @@ footer{padding-block:20px 120px}
 .nuevo{position:absolute;right:8px;top:8px;background:var(--blue);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px}
 .nstrip{color:var(--ink)}.nstrip p{color:var(--muted)}
 .card.agotado .pic{opacity:.55}
+.m-pic img.spr{padding:0;height:auto!important;max-height:none}
 .mode .tag{display:inline-block;margin-top:4px;background:var(--pink);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:6px}
 .box.sale-box{background:var(--pink);color:#fff}.box.sale-box p{color:#FFE3EC}.box.sale-box b{font-family:var(--f-display);font-weight:400;font-size:1.8rem;color:var(--yellow);line-height:1}
 
@@ -325,19 +326,19 @@ footer{padding-block:20px 120px}
   </div>
 </header>
 
-<link rel="preload" href="products.json?v=1798636837" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="products.json?v=1798679938" as="fetch" crossorigin="anonymous">
 <main id="inicio">
-<!-- Landing de campañas (?cat=juguetes | ?cat=libreria | utm_campaign con juguet/navidad/reyes/librer). La agrega build_tienda.js. -->
+<!-- Landing de campañas (?cat=escolar | ?cat=libreria | utm_campaign con escolar/listas/librer; los links viejos de juguetes caen en escolar). La agrega build_tienda.js. -->
 <script>(function(){try{var u=new URLSearchParams(location.search),c=(u.get("cat")||"").toLowerCase(),k=((u.get("utm_campaign")||"")+" "+(u.get("utm_content")||"")).toLowerCase(),m="";
-if(/^jug/.test(c)||(!c&&(/juguet|navidad|reyes/.test(k)||/^#categoria-juguetes$/.test(location.hash))))m="jug";else if(/^lib/.test(c)||(!c&&/librer|utiles|útiles|escolar/.test(k)))m="lib";
+if(/^(esc|jug|kit)/.test(c)||(!c&&(/escolar|lista|clases|juguet|navidad|reyes/.test(k)||/^#categoria-juguetes$/.test(location.hash))))m="esc";else if(/^lib/.test(c)||(!c&&/librer|utiles|útiles/.test(k)))m="lib";
 if(m)document.documentElement.setAttribute("data-land",m);}catch(e){}})();</script>
 <style>
 .ld{display:none}
-html[data-land="jug"] .ld-jug,html[data-land="lib"] .ld-lib,html[data-land] .ld-any{display:block}
+html[data-land="esc"] .ld-esc,html:not([data-land]) .ld-esc,html[data-land] .ld-any{display:block}
 html:not([data-land]) .ld-none{display:block}
 html[data-land] .hero-band{display:none}
 #marcas,#elegir,#catalogo,.foot{content-visibility:auto;contain-intrinsic-size:auto 900px}
-.ld-hero{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:radial-gradient(90% 80% at 100% 0%,#C8102E 0%,transparent 60%),radial-gradient(80% 90% at 0% 100%,#0E6B3A 0%,transparent 62%),#0A0F2E;border-bottom:4px solid var(--yellow)}
+.ld-hero{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:radial-gradient(90% 80% at 100% 0%,#3D5BFF 0%,transparent 60%),radial-gradient(80% 90% at 0% 100%,#E0245E 0%,transparent 62%),#0A0F2E;border-bottom:4px solid var(--yellow)}
 .ld-hero.lib{background:radial-gradient(90% 80% at 100% 0%,#3D5BFF 0%,transparent 60%),radial-gradient(80% 90% at 0% 100%,#E0245E 0%,transparent 62%),#0A0F2E}
 .ld-hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;background-image:radial-gradient(circle,#fff 1.2px,transparent 1.6px),radial-gradient(circle,#F7B500 1.4px,transparent 1.8px);background-size:46px 46px,73px 73px;background-position:0 0,20px 30px;mask-image:linear-gradient(180deg,#000,transparent 85%)}
 .ld-hero .wrap{padding-block:22px 24px}
@@ -363,7 +364,7 @@ html[data-land] .hero-band{display:none}
 .ld-chips::-webkit-scrollbar{display:none}
 .ld-more{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0 6px}
 .ld-few{position:absolute;left:8px;bottom:8px;background:var(--pink);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:6px}
-.ld-rib{background:radial-gradient(90% 120% at 100% 0%,#C8102E 0%,transparent 60%),radial-gradient(80% 120% at 0% 100%,#0E6B3A 0%,transparent 65%),#0A0F2E;border-bottom:4px solid var(--yellow)}
+.ld-rib{background:radial-gradient(90% 120% at 100% 0%,#3D5BFF 0%,transparent 60%),radial-gradient(80% 120% at 0% 100%,#E0245E 0%,transparent 65%),#0A0F2E;border-bottom:4px solid var(--yellow)}
 .ld-rib a{display:flex;align-items:center;gap:14px;max-width:1100px;margin:0 auto;padding:16px 16px;color:#fff;text-decoration:none}
 .ld-rib .rb-ic{flex:0 0 auto;font-size:2.4rem;line-height:1}
 .ld-rib .rb-tx{flex:1 1 auto;min-width:0}
@@ -392,20 +393,31 @@ html[data-land] .hero-band{display:none}
   .ld-ctas #ldWa{display:none}
   .ld-trust{margin-top:12px}
 }
+.ld-kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.ld-kit{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ld-kit .ph{position:relative;aspect-ratio:1;background:#fff;overflow:hidden}
+.ld-kit .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ld-kit .ph b{position:absolute;right:10px;top:10px;background:var(--yellow);color:#151823;font-family:var(--f-display);font-weight:400;font-size:1.3rem;line-height:1;padding:7px 9px;border-radius:9px;transform:rotate(4deg)}
+.ld-kit .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ld-kit h3{margin:0;font-size:1.2rem;line-height:1.2}
+.ld-kit .pr{font-family:var(--f-display);font-size:2.1rem;line-height:1;color:var(--navy)}
+.ld-kit .pr s{font-family:var(--f-body);font-size:1rem;color:var(--muted);margin-left:8px}
+.ld-kit ul{margin:0;padding-left:18px;color:var(--muted);font-size:.92rem;line-height:1.4}
+.ld-kit .btn{margin-top:auto;width:100%}
+.ld-lista{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;background:radial-gradient(90% 120% at 100% 0%,#E0245E 0%,transparent 60%),#0A0F2E;color:#fff;border-radius:22px;padding:24px;text-decoration:none;border-bottom:4px solid var(--yellow)}
+.ld-lista>span:first-child{flex:1 1 320px}
+.ld-lista .h{display:block;font-family:var(--f-display);text-transform:uppercase;font-size:clamp(1.9rem,6.5vw,3rem);line-height:1;margin:8px 0}
+.ld-lista .h em{font-style:normal;color:var(--yellow)}
+.ld-lista .p{display:block;color:#E6E8F2}
 </style>
-<div class="ld ld-none ld-rib"><a href="?cat=juguetes" aria-label="Navidad y Reyes: 30% OFF en juguetes en stock. Ver juguetes"><span class="rb-ic" aria-hidden="true">🎁</span><span class="rb-tx"><span class="rb-ey">Navidad y Reyes</span><span class="rb-h"><em>30% OFF</em> en juguetes en stock</span></span><span class="rb-bt">Ver juguetes →</span></a></div>
+<div class="ld ld-none ld-rib"><a href="#ldKits" aria-label="Vuelta a clases: 25% OFF en mochilas, cartucheras y colores. Ver promos"><span class="rb-ic" aria-hidden="true">🎒</span><span class="rb-tx"><span class="rb-ey">Vuelta a clases</span><span class="rb-h"><em>25% OFF</em> en mochilas, cartucheras y colores</span></span><span class="rb-bt">Ver promos →</span></a></div>
 <section class="ld ld-any ld-hero" id="ldHero" aria-label="Promoción">
   <div class="wrap">
-    <span class="ld-eye" id="ldEye">Navidad y Reyes</span>
-    <h1 id="ldH1"><em>30% OFF</em> en juguetes en stock</h1>
-    <p id="ldLead">Regalos para todas las edades. Comprás online y lo recibís en tu casa o lo retirás en un Punto BZ.</p>
-    <div class="ld-cd" id="ldCd" hidden aria-live="off">
-      <div class="u"><b id="cdD">–</b><small>días</small></div><div class="u"><b id="cdH">–</b><small>horas</small></div><div class="u"><b id="cdM">–</b><small>min</small></div><div class="u"><b id="cdS">–</b><small>seg</small></div>
-      <span class="t">para Reyes (6/1)</span>
-    </div>
-    <p class="ld-note" id="ldNote">Pedí con tiempo: los envíos salen de lunes a viernes desde las 15 hs.</p>
-    <div class="ld-ctas">
-      <a class="btn btn-yellow" href="#ldSec" id="ldGo">Ver juguetes</a>
+    <span class="ld-eye" id="ldEye">Vuelta a clases</span>
+    <h1 id="ldH1"><em>25% OFF</em> en mochilas, cartucheras y colores</h1>
+    <p id="ldLead">Kits escolares armados, tu lista completa y los útiles que más se piden. Comprás online y lo recibís en tu casa o lo retirás en un Punto BZ.</p>
+        <div class="ld-ctas">
+      <a class="btn btn-yellow" href="#ldKits" id="ldGo">Ver promos</a>
       <a class="btn btn-wa" href="#" id="ldWa" target="_blank" rel="noopener">Consultar por WhatsApp</a>
     </div>
     <div class="ld-trust">
@@ -415,7 +427,19 @@ html[data-land] .hero-band{display:none}
     </div>
   </div>
 </section>
-<section class="ld ld-any ld-sec" id="ldSec">
+<section class="ld ld-esc ld-sec" id="ldKits">
+  <div class="wrap">
+    <h2>Kits escolares</h2>
+    <p class="sub">Todo junto y más barato que comprarlo por separado.</p>
+    <div class="ld-kits" id="ldKitGrid"><p>Cargando kits…</p></div>
+  </div>
+</section>
+<section class="ld ld-esc ld-sec" id="ldLista">
+  <div class="wrap">
+    <a class="ld-lista" href="listas/"><span><span class="ld-eye">Regalamos precios en listas escolares</span><span class="h">Armá tu lista <em>con nosotros</em></span><span class="p">Subí el PDF o pegá el texto de la lista y mirá al instante cuánto sale en 3 opciones de precio. Si juntan 15 listas o más del mismo curso, tienen 25% OFF.</span></span><span class="btn btn-yellow">Cotizar mi lista →</span></a>
+  </div>
+</section>
+<section class="ld ld-any ld-none ld-sec" id="ldSec">
   <div class="wrap">
     <h2 id="ldTitle">Los más elegidos</h2>
     <p class="sub" id="ldSub">Cargando productos…</p>
@@ -540,7 +564,7 @@ html[data-land] .hero-band{display:none}
     <div class="contact">
       <img src="img/logo-bz.png" alt="BZ Print">
       <p><strong style="color:var(--ink)">BZ Print</strong> · Santa Fe</p>
-      <p>Librería, juguetería, impresiones y soluciones para estudiar.</p>
+      <p>Librería, útiles escolares, impresiones y soluciones para estudiar.</p>
       <p>Correo electrónico: <a href="mailto:bzprintsf@gmail.com">bzprintsf@gmail.com</a></p>
       <p>Pedidos por WhatsApp. Envíos de lunes a viernes desde las 15 hs o retiro en un Punto BZ.</p>
       <p><a href="https://claude.ai/artifact/6JNvhXGBErViNBfdSycgGz">Ver promos, libros de Medicina e impresiones →</a></p>
@@ -689,7 +713,7 @@ function score(p, q){
   }
   return s;
 }
-const ABR = {jgos:"",cua:"Cuaderno",rep:"Repuesto",marc:"Marcadores","resalt.":"Resaltador",bolig:"Bolígrafo","lib.pint":"Libro para pintar",moc:"Mochila","nota-ad":"Notas adhesivas",carp:"Carpeta","carp*":"Carpeta",abr:"Abrochadora","sacap.":"Sacapuntas","portacosm.":"Portacosméticos","cinta/adh.":"Cinta adhesiva","lapiz/color":"Lápices de colores","señal-ad":"Señaladores adhesivos","lapiz/pasta":"Lápiz de pasta"};
+const ABR = {can:"Cartuchera",jgos:"",cua:"Cuaderno",rep:"Repuesto",marc:"Marcadores","resalt.":"Resaltador",bolig:"Bolígrafo","lib.pint":"Libro para pintar",moc:"Mochila","nota-ad":"Notas adhesivas",carp:"Carpeta","carp*":"Carpeta",abr:"Abrochadora","sacap.":"Sacapuntas","portacosm.":"Portacosméticos","cinta/adh.":"Cinta adhesiva","lapiz/color":"Lápices de colores","señal-ad":"Señaladores adhesivos","lapiz/pasta":"Lápiz de pasta"};
 const CODE = /^(#+|=+|\([\d\/.\-]+\)|[\d\/.\-]{3,}|\d+\(\d+\)|[a-z]-?\d{3,})$/i;
 const prettify = s => { let w = s.replace(/^\*/,"").replace(/\s+/g," ").trim().split(" "); const k = w[0].toLowerCase(); if(k in ABR) w[0] = ABR[k]; w = w.filter(Boolean); while(w.length>2 && CODE.test(w[w.length-1])) w.pop(); return w.join(" ").replace(/\bimp\.\s?sud\.\s?|\bfree imp\.\s?/gi,"").replace(/\bc\//gi,"con ").replace(/\bp\//gi,"para ").replace(/\s+/g," ").trim(); };
 const nice = s => prettify(s).replace(/\s+/g," ").trim().toLocaleLowerCase("es-AR")
@@ -753,14 +777,16 @@ async function picBlob(p){
   return new Promise(r=>c.toBlob(r, "image/jpeg", .9));
 }
 const OFF = 0.30; // descuento de todo lo que está en stock (availability "local" en products.json)
-const withOff = p => p.availability==="local" && p.price>0 ? {...p, oldPrice:p.price, price:Math.round(p.price*(1-OFF)/10)*10} : p;
+const SIN_JUGUETES = true;
+const offPct = p => Math.round(100 - 100*p.price/p.oldPrice);
+const withOff = p => p.availability!=="local" && p.oferta>0 && p.oferta<p.price ? {...p, oldPrice:p.price, price:p.oferta} : p.availability==="local" && p.price>0 ? {...p, oldPrice:p.price, price:Math.round(p.price*(1-OFF)/10)*10} : p;
 const priceTxt = p => p.price>0 ? money(p.price) : "Consultar precio";
 const priceHTML = p => priceTxt(p) + (p.oldPrice ? `<s>${money(p.oldPrice)}</s>` : "");
 const statusTxt = p => p.availability==="local" ? "En stock" : "Por encargo";
 
 function cardHTML(p){
   return `<article class="card${agotado(p)?" agotado":""}" data-code="${esc(p.code)}">
-    <button class="pic" type="button" data-open="${esc(p.code)}" aria-label="Ver ${esc(nice(p.name))}">${imgHTML(p)}${p.availability==="local"?'<span class="status local">En stock</span>':""}${p.oldPrice?'<span class="off">-30%</span>':""}${p.nuevo?'<span class="nuevo">Nuevo</span>':""}${agotado(p)?'<span class="status" style="background:#5B6075;color:#fff">Sin stock</span>':""}</button>
+    <button class="pic" type="button" data-open="${esc(p.code)}" aria-label="Ver ${esc(nice(p.name))}">${imgHTML(p)}${p.availability==="local"?'<span class="status local">En stock</span>':""}${p.oldPrice?`<span class="off">-${offPct(p)}%</span>`:""}${p.nuevo?'<span class="nuevo">Nuevo</span>':""}${agotado(p)?'<span class="status" style="background:#5B6075;color:#fff">Sin stock</span>':""}</button>
     <div class="info">
       <small>Cód. ${esc(p.code)}</small>
       <h3><button type="button" data-open="${esc(p.code)}">${esc(nice(p.name))}</button></h3>
@@ -872,10 +898,11 @@ function openProduct(code){
     <div class="m-body">
       <h2 id="pName">${esc(nice(p.name))}</h2>
       <span class="badge ${p.availability}">${p.availability==="local"?"En stock":"Disponible"}</span>
-      <span class="m-price">${priceHTML(p)}</span>${p.oldPrice?`<div class="box sale-box"><b>30%</b><div><strong>Descuento en todo lo que está en stock</strong><p>El precio ya tiene el 30% aplicado. Antes: ${money(p.oldPrice)}.</p></div></div>`:""}
+      <span class="m-price">${priceHTML(p)}</span>${p.oldPrice?`<div class="box sale-box"><b>${offPct(p)}%</b><div><strong>${p.availability==="local"?"Descuento en todo lo que está en stock":"Promo vuelta a clases"}</strong><p>El precio ya tiene el descuento aplicado. Antes: ${money(p.oldPrice)}.</p></div></div>`:""}
       ${p.saleUnit?`<div class="box"><span style="font-size:1.4rem">📦</span><div><strong>Venta por ${esc(p.saleUnit.toLowerCase())}</strong><p>${esc(p.minimumOrder||"")}${p.unitPrice?` Valor de referencia: ${money(p.unitPrice)} por unidad.`:""}</p></div></div>`:""}
+      ${p.kit?`<div class="box"><span style="font-size:1.4rem">🎒</span><div><strong>Qué trae</strong><p>${esc((p.items||[]).join(" · "))}</p></div></div>`:""}
       <div class="m-acts">
-        <a class="btn btn-wa" href="${waLink(`Hola BZ, quiero este producto:\n• ${nice(p.name)} (cód. ${p.code}) — ${priceTxt(p)}${p.oldPrice?" (con 30% off)":""}${p.saleUnit?` · ${p.saleUnit}`:""}\n${p.availability==="local"?"En stock":"Disponible"}`)}" target="_blank" rel="noopener">Quiero solo este producto</a>
+        <a class="btn btn-wa" href="${waLink(`Hola BZ, quiero este producto:\n• ${nice(p.name)} (cód. ${p.code}) — ${priceTxt(p)}${p.oldPrice?` (con ${offPct(p)}% off)`:""}${p.saleUnit?` · ${p.saleUnit}`:""}\n${p.availability==="local"?"En stock":"Disponible"}`)}" target="_blank" rel="noopener">Quiero solo este producto</a>
         ${agotado(p)?'<button class="btn btn-line" type="button" disabled>Sin stock por ahora</button>':`<button class="btn btn-navy" type="button" data-add="${esc(p.code)}">Agregar al carrito</button>`}
         <div class="m-sub">
           <button class="btn btn-line" type="button" data-fav="${esc(p.code)}">${fav?"♥ Guardado":"♡ Guardar"}</button>
@@ -897,7 +924,7 @@ async function fileFrom(url, name){
 }
 // copia nombre, precio y el link directo al producto para pegarlo en WhatsApp o Instagram
 async function shareProduct(p){
-  const text = `${nice(p.name)} · ${priceTxt(p)}${p.oldPrice?" (30% off)":""} · ${p.availability==="local"?"En stock":"Disponible"}\n${SITE}#producto-${p.code}`;
+  const text = `${nice(p.name)} · ${priceTxt(p)}${p.oldPrice?` (${offPct(p)}% off)`:""} · ${p.availability==="local"?"En stock":"Disponible"}\n${SITE}#producto-${p.code}`;
   toast(await copy(text) ? "Datos del producto copiados" : "No se pudo copiar. Mandanos el código " + p.code);
 }
 
@@ -942,8 +969,8 @@ $("buyBtn").onclick = ()=>{
 if(window.BZTienda) BZTienda.init("libreria");
 renderCart();
 $("favN").textContent = favs.size;
-fetch("products.json?v=1798636837").then(r=>r.json()).then(list=>{
-  ALL = list.map(withOff).map(p=>({...p, _n:norm(p.name), _w:[...new Set(indexWords(p))]}));
+fetch("products.json?v=1798679938").then(r=>r.json()).then(list=>{
+  ALL = list.filter(p=>!(SIN_JUGUETES && p.category==="Juguetes")).map(withOff).map(p=>({...p, _n:norm(p.name), _w:[...new Set(indexWords(p))]}));
   BYCODE = new Map(ALL.map(p=>[p.code,p]));
   cart = cart.map(x=>{ const p = BYCODE.get(x.code); return p ? {...x, name:p.name, price:p.price, sh:p.sh, si:p.si, availability:p.availability, saleUnit:p.saleUnit} : x; });
   saveCart();
@@ -958,7 +985,7 @@ fetch("products.json?v=1798636837").then(r=>r.json()).then(list=>{
 
 /* ===== OFERTAS: vidriera que mezcla categorías (solo productos con foto) ===== */
 function renderSale(){
-  const loc = ALL.filter(p=>p.oldPrice);
+  const loc = ALL.filter(p=>p.oldPrice && p.availability==="local");
   $("nSale").textContent = `${loc.length.toLocaleString("es-AR")} productos`;
   const byCat = new Map();
   for(const p of loc.filter(hasPic)){ if(!byCat.has(p.category)) byCat.set(p.category, []); byCat.get(p.category).push(p); }
@@ -981,15 +1008,16 @@ $("sPrev").onclick = ()=>$("saleStrip").scrollBy({left:-400,behavior:"smooth"});
 $("sNext").onclick = ()=>$("saleStrip").scrollBy({left:400,behavior:"smooth"});
 </script>
 <script>
-/* ===== LANDING DE CAMPAÑAS (juguetes / librería). La agrega build_tienda.js después del script principal. ===== */
+/* ===== LANDING DE CAMPAÑAS (vuelta a clases / librería). Sin campaña, la portada muestra también los kits y las ofertas escolares. La agrega build_tienda.js después del script principal. ===== */
 (function(){
-  const LAND = document.documentElement.getAttribute("data-land") || "";
+  const CAMP = document.documentElement.getAttribute("data-land") || "", LAND = CAMP==="lib" ? "lib" : "esc";
   const g = id => document.getElementById(id);
-  const WAMSG = LAND==="lib" ? "Hola BZ, vengo por las ofertas de librería con 30% OFF." : "Hola BZ, vengo por los juguetes de Navidad y Reyes.";
-  if(!LAND) return;
-  // los anuncios traen #categoria-juguetes: se saca para que la página no salte al catálogo y se vea primero la promo
-  if(/^#categoria-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
-  document.querySelectorAll(".float-wa").forEach(a=>{ a.dataset.msg = WAMSG; a.href = waLink(WAMSG); });
+  const WAMSG = LAND==="lib" ? "Hola BZ, vengo por las ofertas de librería con 30% OFF." : "Hola BZ, vengo por las promos de vuelta a clases.";
+  if(CAMP){
+    // los anuncios viejos traen #categoria-juguetes: se saca para que se vea primero la promo
+    if(/^#categoria-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+    document.querySelectorAll(".float-wa").forEach(a=>{ a.dataset.msg = WAMSG; a.href = waLink(WAMSG); });
+  }
 
   /* ---- hero ---- */
   g("ldWa").href = waLink(WAMSG);
@@ -998,20 +1026,9 @@ $("sNext").onclick = ()=>$("saleStrip").scrollBy({left:400,behavior:"smooth"});
     g("ldEye").textContent = "Librería · Útiles";
     g("ldH1").innerHTML = "<em>30% OFF</em> en librería en stock";
     g("ldLead").textContent = "Útiles, cuadernos, escritura y arte: todo lo que tenemos en stock tiene 30% de descuento. Comprás online y lo recibís en tu casa o lo retirás en un Punto BZ.";
-    g("ldNote").hidden = true;
     g("ldGo").textContent = "Ver ofertas";
-  } else {
-    const REYES = new Date("2027-01-06T00:00:00-03:00").getTime();
-    if(Date.now() < REYES){
-      g("ldCd").hidden = false;
-      const two = n => String(n).padStart(2,"0");
-      const tick = ()=>{ const ms = Math.max(0, REYES - Date.now()), s = Math.floor(ms/1000);
-        g("cdD").textContent = Math.floor(s/86400); g("cdH").textContent = two(Math.floor(s%86400/3600));
-        g("cdM").textContent = two(Math.floor(s%3600/60)); g("cdS").textContent = two(s%60); };
-      tick(); setInterval(tick, 1000);
-    } else { g("ldEye").textContent = "Juguetería"; }
   }
-  g("ldGo").onclick = e=>{ e.preventDefault(); g("ldSec").scrollIntoView({behavior:"smooth", block:"start"}); };
+  g("ldGo").onclick = e=>{ e.preventDefault(); g(LAND==="lib" ? "ldSec" : "ldKits").scrollIntoView({behavior:"smooth", block:"start"}); };
 
   /* ---- productos (cuando termina de cargar products.json) ---- */
   const wait = setInterval(()=>{
@@ -1019,7 +1036,7 @@ $("sNext").onclick = ()=>$("saleStrip").scrollBy({left:400,behavior:"smooth"});
     else if(/No pudimos/.test(g("catCount").textContent)){ clearInterval(wait); g("ldSub").textContent = "No pudimos cargar los productos. Escribinos por WhatsApp y te ayudamos."; }
   }, 120);
   function productos(){
-  const STEP = 12;
+  const STEP = CAMP ? 12 : 8;
   const pic = p => hasPic(p) || p.image;
   const has = re => p => re.test(" " + p._n + " ");
   const PRICE = [
@@ -1027,25 +1044,25 @@ $("sNext").onclick = ()=>$("saleStrip").scrollBy({left:400,behavior:"smooth"});
     {id:"p50", t:"$20.000 a $50.000", f:p=>p.price>20000 && p.price<=50000},
     {id:"p99", t:"Más de $50.000", f:p=>p.price>50000}];
   let base = [], chips = [];
-  if(LAND==="jug"){
-    base = ALL.filter(p=>p.category==="Juguetes");
-    chips = [
-      {id:"stock", t:"En stock · 30% OFF", f:p=>!!p.oldPrice},
-      {id:"bebe", t:"Bebés", f:has(/\b(baby|bebe|bebes|sonajero|mordillo|gimnasio|caminador|primeras formas|cubo prim|didactico 3 en 1)/)},
-      {id:"mesa", t:"Juegos de mesa y didácticos", f:has(/(didac|puzzle|rompecabeza|cartas|\boca\b|batalla naval|memoria|memotest|educa|einstein|science|cruzadas|mapa|domino|loteria|ajedrez|damas)/)},
-      {id:"arte", t:"Masas, arte y belleza", f:has(/(masa|plastilina|bijou|pulsera|mostacilla|manicura|maquillaje|\bunas\b|trenzador|moda|slime|collar)/)},
-      {id:"vehi", t:"Autos, pistas y vehículos", f:has(/(camion|\bauto|autito|pista|truck|tractor|excavadora|\btren\b|machines|marble|estac|bombero|race|\bmoto|avion|grua)/)},
-      {id:"aire", t:"Aire libre y deporte", f:has(/(pelota|arco gol|basquet|soga|inflable|bestway|futbol|buceo|pileta|blower|burbuj|x-shot|lanza|playa)/)},
-      {id:"bloq", t:"Bloques y construcción", f:has(/(bloque|blocks|constr|magnetic|encastre|ladrillo)/)},
-      ...PRICE];
+  if(LAND==="esc"){
+    const kits = ALL.filter(p=>p.kit);
+    g("ldKits").hidden = !kits.length;
+    g("ldKitGrid").innerHTML = kits.map(k=>`<article class="ld-kit"><div class="ph"><img src="${esc(k.image)}" alt="Productos del ${esc(nice(k.name))}" loading="lazy">${k.oldPrice?`<b>-${offPct(k)}%</b>`:""}</div><div class="bd"><h3>${esc(nice(k.name))}</h3><div class="pr">${priceHTML(k)}</div><ul>${(k.items||[]).map(i=>`<li>${esc(i)}</li>`).join("")}</ul>${agotado(k)?'<button class="btn btn-line" type="button" disabled>Sin stock por ahora</button>':`<button class="btn btn-navy" type="button" data-add="${esc(k.code)}">Agregar al carrito</button>`}</div></article>`).join("");
+    base = ALL.filter(p=>p.grupo && p.oldPrice);
+    chips = [["mochilas","Mochilas"],["cartucheras","Cartucheras"],["luncheras","Luncheras"],["colores","Colores y pinturas"]]
+      .map(([id,t])=>({id, t, f:p=>p.grupo===id})).concat(PRICE);
   } else {
-    base = ALL.filter(p=>p.oldPrice && p.category!=="Juguetes");
+    base = ALL.filter(p=>p.oldPrice && p.availability==="local");
     const cats = [...new Set(base.map(p=>p.category))].sort((a,b)=>a==="Otros"?1:b==="Otros"?-1:a.localeCompare(b,"es"));
     chips = [...cats.map(c=>({id:"c-"+slug(c), t:c, f:p=>p.category===c})), ...PRICE];
   }
   // «Los más elegidos»: con foto, que se puedan comprar, primero lo que está en stock con 30% OFF y después por precio
   base = base.filter(p=>pic(p) && !agotado(p) && p.price>0)
     .sort((a,b)=>(!!b.oldPrice - !!a.oldPrice) || (hasPic(b)-hasPic(a)) || a.price-b.price);
+  if(LAND==="esc"){ // mezcla: una mochila, una cartuchera, una lunchera, colores…, de menor a mayor precio
+    const G = ["mochilas","cartucheras","colores","luncheras"].map(x=>base.filter(p=>p.grupo===x).sort((a,b)=>(hasPic(b)-hasPic(a)) || a.price-b.price));
+    base = []; for(let i=0; G.some(l=>l[i]); i++) for(const l of G) if(l[i]) base.push(l[i]);
+  }
   chips = chips.filter(c=>base.filter(c.f).length >= 3);
   let cur = "", shown = STEP;
   const few = p => p.availability==="local" && p.localStock>0 && p.localStock<=3;
@@ -1057,18 +1074,18 @@ $("sNext").onclick = ()=>$("saleStrip").scrollBy({left:400,behavior:"smooth"});
     g("ldGrid").innerHTML = list.slice(0, shown).map(card).join("") || "<p>No hay productos con ese filtro.</p>";
     g("ldMore").hidden = shown >= list.length;
     g("ldMore").textContent = `Ver más (${(list.length-Math.min(shown,list.length)).toLocaleString("es-AR")})`;
-    g("ldSub").textContent = LAND==="jug"
-      ? `${list.length.toLocaleString("es-AR")} juguetes · los que tienen 30% OFF están en stock y salen ya`
+    g("ldSub").textContent = LAND==="esc"
+      ? `${list.length.toLocaleString("es-AR")} productos con 25% OFF o más · el precio ya tiene el descuento`
       : `${list.length.toLocaleString("es-AR")} productos en stock · el precio ya tiene el 30% aplicado`;
     document.querySelectorAll("#ldChips .chip").forEach(b=>b.setAttribute("aria-pressed", b.dataset.ld===cur));
   }
-  g("ldTitle").textContent = LAND==="jug" ? "Los más elegidos para regalar" : "Librería en stock con 30% OFF";
-  g("ldAll").textContent = LAND==="jug" ? "Ver todos los juguetes" : "Ver todas las ofertas";
+  g("ldTitle").textContent = LAND==="esc" ? "Mochilas, cartucheras y colores con 25% OFF" : "Librería en stock con 30% OFF";
+  g("ldAll").textContent = LAND==="esc" ? "Ver todo el catálogo" : "Ver todas las ofertas";
   g("ldChips").innerHTML = `<button class="chip" type="button" data-ld="">Todos</button>` + chips.map(c=>`<button class="chip" type="button" data-ld="${c.id}">${esc(c.t)}</button>`).join("");
   g("ldChips").addEventListener("click", e=>{ const b = e.target.closest(".chip"); if(!b) return; cur = b.dataset.ld; shown = STEP; paint(); });
   g("ldMore").onclick = ()=>{ shown += STEP; paint(); };
   g("ldAll").onclick = ()=>{ g("q").value = "";
-    update(LAND==="jug" ? {mode:"all", cat:"Juguetes", brand:"", q:"", favOnly:false, nuevos:false} : {mode:"local", cat:"Todas", brand:"", q:"", favOnly:false, nuevos:false});
+    update(LAND==="esc" ? {mode:"all", cat:"Todas", brand:"", q:"", favOnly:false, nuevos:false} : {mode:"local", cat:"Todas", brand:"", q:"", favOnly:false, nuevos:false});
     scrollTo("catalogo"); };
   paint();
   }
