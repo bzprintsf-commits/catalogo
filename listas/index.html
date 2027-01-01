@@ -50,15 +50,29 @@ textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:
 .curso input{width:22px;height:22px;margin:2px 0 0;flex:none}
 .curso b{color:var(--green-ink)}
 .meta{color:var(--muted);font-size:14px;margin:0 0 10px}
-.it{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:58px 1fr auto;gap:4px 10px;align-items:start}
+.it{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:60px 1fr auto;gap:6px 10px;align-items:start}
 .it:first-child{border-top:0}
-.it input.q{width:58px;border:1px solid var(--line);border-radius:8px;padding:7px 4px;text-align:center;font:600 16px var(--f-body)}
-.it .tx{font-weight:600;font-size:15px}
-.it .tx input{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit}
-.it select{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px;font:14px var(--f-body);background:#fff;margin-top:4px}
-.it .pr{font-weight:700;text-align:right;white-space:nowrap}
-.it .x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13px;padding:0;text-decoration:underline}
-.it .full{grid-column:2/4}
+.ft{display:block;width:60px;height:60px;border:1px solid var(--line);border-radius:10px;background:#fff no-repeat;overflow:hidden;flex:none}
+.ft img{width:100%;height:100%;object-fit:contain}
+.ft.vacia{display:grid;place-items:center;background:var(--warn-soft);color:var(--warn);font-weight:700;font-size:20px}
+.cu{min-width:0}
+.pide{font-size:13px;color:var(--muted);line-height:1.25;overflow-wrap:anywhere}
+.nom{font-weight:700;font-size:15px;line-height:1.25;margin:2px 0;overflow-wrap:anywhere}
+.cta{font-size:14px}.cta span{color:var(--muted)}
+.pr{font-weight:700;font-size:17px;text-align:right;white-space:nowrap}
+.acc{grid-column:1/4;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.qt{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.qt button{border:0;background:var(--blue-soft);color:var(--navy);width:40px;height:38px;font:700 18px var(--f-body);cursor:pointer}
+.qt input{width:44px;border:0;text-align:center;font:600 16px var(--f-body)}
+.lk{border:0;background:none;color:var(--blue);font:600 14px var(--f-body);padding:9px 0;cursor:pointer;text-decoration:underline;text-align:left}
+.lk.qui{color:var(--muted)}
+.pan{grid-column:1/4;background:var(--bg);border-radius:12px;padding:10px}
+.ops{max-height:330px;overflow:auto;margin:8px 0;display:grid;gap:6px}
+.op{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid transparent;background:#fff;border-radius:10px;padding:6px;font:14px/1.25 var(--f-body);color:inherit;cursor:pointer}
+.op[aria-pressed=true]{border-color:var(--navy)}
+.op small{display:block;color:var(--muted);font-size:13px}
+.pan select{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;font:16px var(--f-body);background:#fff;margin-top:4px}
+.no{border-top:1px solid var(--line);padding:12px 0;font-size:14px}.no summary{cursor:pointer;font-weight:600;color:var(--muted)}.no ul{padding-left:18px;margin:8px 0 0}
 .tag{display:inline-block;background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:1px 7px;font-size:13px;font-weight:700}
 .det{color:var(--muted);font-size:13px}
 .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:10px;margin-top:6px}
@@ -77,7 +91,7 @@ input.t{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;
 <header><div class="in">
   <div class="logo">BZ · LIBRERÍA ONLINE</div>
   <h1>Cotizá la lista <em>del cole</em> en 1 minuto</h1>
-  <p>Subí el PDF o pegá el texto de la lista y te mostramos tres presupuestos de la lista completa. Después la confirmás por WhatsApp con una persona.</p>
+  <p>Sacale una foto, subí el PDF o pegá el texto y te mostramos tres presupuestos de la lista completa. Después la confirmás por WhatsApp con una persona.</p>
   <div class="steps"><span>1 · Subí la lista</span><span>2 · Revisala</span><span>3 · Pedila por WhatsApp</span></div>
 </div></header>
 
@@ -85,17 +99,17 @@ input.t{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;
 <section class="card" id="paso1">
   <h2>1 · Tu lista</h2>
   <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-k="img">📷 Foto</button>
+    <button role="tab" aria-selected="false" data-k="pdf">📄 PDF</button>
     <button role="tab" aria-selected="false" data-k="txt">✍️ Texto</button>
-    <button role="tab" aria-selected="true" data-k="pdf">📄 PDF</button>
-    <button role="tab" aria-selected="false" data-k="img">📷 Foto</button>
   </div>
-  <div data-p="img" hidden><div id="fotoIA" hidden><label class="drop"><input type="file" id="fImg" accept="image/*" multiple hidden><b>Sacá o elegí la foto</b><br>Si la lista tiene varias hojas, subí hasta 4 fotos.</label></div>
-    <div id="fotoWA" class="drop"><b>¿Tenés la lista en foto?</b><br>Mandala por WhatsApp y te la cotizamos nosotros.<br><a class="btn btn-wa" style="margin-top:10px" id="waFoto" href="#">Mandar la foto por WhatsApp</a><br><span class="small">¿Tenés el PDF o el texto? Usá las otras pestañas y la cotizás al toque.</span></div></div>
-  <div data-p="pdf"><label class="drop"><input type="file" id="fPdf" accept="application/pdf" hidden><b>Elegí el PDF de la lista</b><br>Hasta 10 páginas.</label></div>
+  <div data-p="img"><label class="drop"><input type="file" id="fImg" accept="image/*" multiple hidden><b>Sacá o elegí la foto de la lista</b><br>Hasta 4 fotos. De frente, con buena luz y que se lea todo.</label>
+    <p class="small" style="margin:8px 0 0">Lee listas impresas. Si está escrita a mano, <a id="waFoto" href="#">mandala por WhatsApp</a> y la cotizamos nosotros.</p></div>
+  <div data-p="pdf" hidden><label class="drop"><input type="file" id="fPdf" accept="application/pdf" hidden><b>Elegí el PDF de la lista</b><br>Hasta 10 páginas. También si es escaneado.</label></div>
   <div data-p="txt" hidden><textarea id="fTxt" placeholder="Pegá acá la lista, un útil por renglón. Ej.:&#10;2 cuadernos tapa dura rayados 48 hojas&#10;1 caja de lápices de colores x12"></textarea></div>
   <div class="files" id="files"></div>
   <button class="btn btn-main" id="leer" disabled>Cotizar mi lista</button>
-  <div class="wait" id="wait" hidden><div class="spin"></div><span>Leyendo la lista… tarda unos segundos.</span></div>
+  <div class="wait" id="wait" hidden><div class="spin"></div><span id="waitT">Leyendo la lista…</span></div>
   <div class="err" id="err" hidden></div>
   <div class="demo" id="demo" hidden></div>
 </section>
@@ -109,8 +123,9 @@ input.t{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;
   </div>
   <div class="card">
     <h2>Revisá tu lista</h2>
-    <p class="small">Corregí lo que haga falta: cantidad, qué es o qué producto querés. Lo que no tengamos queda <span class="tag">a confirmar</span> y lo vemos por WhatsApp.</p>
+    <p class="small">En cada útil ves qué producto va y cuánto sale. Podés cambiarlo, corregir la cantidad o quitarlo.</p>
     <div id="items"></div>
+    <details id="noBox" class="no" hidden><summary id="noT"></summary><ul id="noL"></ul></details>
     <button class="btn btn-sec" id="add" style="margin-top:8px">+ Agregar un útil</button>
     <div class="tot"><span id="totLbl">Total estimado</span><b id="tot">$0</b></div>
     <div class="small" id="totOff"></div>
@@ -131,6 +146,7 @@ input.t{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;
 </main>
 <div class="stick" id="stick" hidden><span id="stLbl">Media</span><b id="stTot">$0</b><a href="#paso3">Pedir ↓</a></div>
 
+<script src="motor.js?v=4"></script>
 <script>
 (function(){try{var q=new URLSearchParams(location.search),s=q.get('utm_source'),c=q.get('utm_campaign'),a=q.get('utm_content'),fb=q.get('fbclid');if(s||c||fb)localStorage.setItem('bz-origen',JSON.stringify({v:[s||'meta',c,a].filter(Boolean).join(' · '),t:Date.now()}))}catch(e){}})();
 function origen(){try{var o=JSON.parse(localStorage.getItem('bz-origen')||'null');return o&&Date.now()-o.t<30*864e5?o.v:''}catch(e){return ''}}
@@ -139,14 +155,14 @@ var QS=new URLSearchParams(location.search);
 var API=QS.get('api')||'https://script.google.com/macros/s/AKfycbzfCmaFBx8oW39Ky4eg3Fz92gktO4IFFY5h47lJ849GJoH9nqg4OLRGqhppUuGgdwykeQ/exec';
 var CAT='https://bzprintsf-commits.github.io/catalogo/';
 var WA='5493426128483';
-var OFF=0.25;
-var IA=QS.get('ia')==='1'; // la IA (fotos) se prende cuando haya crédito en Anthropic; texto y PDF se leen acá, sin costo
-var NIV=[['eco','Económica'],['med','Media'],['alta','Alta']];
+var OFF=0.25, GRID=5; // GRID: las fotos del catálogo vienen en hojas de 5x5
+var NIV=[['eco','Económica','Lo más barato que cumple'],['med','Media','Marcas conocidas'],['alta','Alta','Primeras marcas']];
+var M=window.Motor;
 var $=function(id){return document.getElementById(id)};
 var fmt=function(n){return '$'+Math.round(n).toLocaleString('es-AR')};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 
-var TIPOS=[],BYT={},PRODS=[],FECHA='',st={kind:'pdf',imgs:[],pdf:null,items:[],nivel:'med',curso:false,meta:{}};
+var PRODS=[],FECHA='',st={kind:'img',imgs:[],pdf:null,items:[],no:[],nivel:'med',curso:false,abierto:-1,buscar:''};
 
 async function api(fn,args){
   var r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})});
@@ -157,72 +173,61 @@ async function api(fn,args){
 async function cargar(){
   var [t,p]=await Promise.all([fetch('tipos.json',{cache:'no-cache'}).then(function(r){return r.json()}),
     fetch(CAT+'products.json?v='+new Date().toISOString().slice(0,10)).then(function(r){FECHA=r.headers.get('last-modified')||'';return r.json()})]);
-  window.REGLAS=t.reglas; TIPOS=t.tipos; var EX=new Set(t.excluir||[]); PRODS=p.filter(function(x){return !x.sinStock&&x.price>0&&!EX.has(String(x.code))}); PRODS.forEach(function(x){BYC[x.code]=x});
-  TIPOS.forEach(function(ti){
-    var inc=new RegExp(ti.inc,'i'),exc=ti.exc?new RegExp(ti.exc,'i'):null,max=ti.max||1e12;
-    ti.c=PRODS.filter(function(x){return inc.test(x.name)&&!(exc&&exc.test(x.name))&&!(ti.uni&&x.unitsPerPack>1)&&x.price<=max})
-      .sort(function(a,b){return a.price-b.price});
-    BYT[ti.id]=ti;
-  });
+  M.iniciar(t,p); PRODS=p.filter(function(x){return M.producto(x.code)});
   var d=FECHA?new Date(FECHA):new Date(); if(isNaN(d)) d=new Date();
-  $('fecha').textContent='Precios al '+d.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'})+', sujetos a la lista de El Once. Stock y precio final se confirman por WhatsApp.';
+  $('fecha').textContent='Precios al '+d.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'})+'. Stock y precio final se confirman por WhatsApp.';
 }
-// candidatos de un ítem: los del tipo, y si la lista pide un número (x12, 48 hojas, 20 cm) se prefieren los que lo tienen
-function cands(it){
-  var ti=BYT[it.tipo]; if(!ti) return [];
-  var c=ti.c, n=+it.num;
-  if(n>0){var re=new RegExp('x ?'+n+'(?!\\d)|N[°º§]? ?0?'+n+'(?![\\d])|(^|[^\\d/])'+n+' ?(h|cm|u|gr|ml|mm|col)(?![a-z])','i');
-    var f=c.filter(function(x){return re.test(x.name)}); if(f.length) c=f;}
-  return c;
-}
-function uds(it){ var ti=BYT[it.tipo]; return ti&&ti.div?Math.ceil(it.cant/ti.div):it.cant; }
-function pick(c,niv){ if(!c.length) return null; var n=c.length;
-  return niv==='eco'?c[0]:niv==='med'?c[Math.floor((n-1)/2)]:c[Math.min(n-1,Math.floor(n*0.85))]; }
-var BYC={};
-function prodItem(it){ if(it.code&&BYC[it.code]) return BYC[it.code]; return pick(cands(it),st.nivel==='pers'?'med':st.nivel); }
-function totalNivel(niv){ var t=0,conf=0; st.items.forEach(function(it){ var p=pick(cands(it),niv); if(p) t+=p.price*uds(it); else conf++; }); return {t:t,conf:conf}; }
+function lineaTotal(it,niv){ var p=M.prod(it,niv); return p?M.costo(it,p):0; }
+function nivelDe(){ return st.nivel==='pers'?'med':st.nivel; }
+function totalNivel(niv){ var t=0,conf=0; st.items.forEach(function(it){ var p=M.elegir(it)[niv]; if(it.code&&it.fijo) p=M.producto(it.code); else if(p&&M.duda(it,p)) p=null; if(p) t+=M.costo(it,p); else conf++; }); return {t:t,conf:conf}; }
 
-/* ---------- lector sin IA: texto o PDF ---------- */
-var NUMS={un:1,una:1,uno:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,doce:12};
-function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/n\s*[°º.]\s*/g,'n ').replace(/\s+/g,' ').trim();}
-function leerTexto(txt){
-  var REG=(window.REGLAS||[]).map(function(r){return [new RegExp(r[0]),r[1]]});
-  var curso='',colegio='',items=[];
-  var m=norm(txt).match(/sala de \d|\d+ ?(°|º|er|ro|do|to|vo|no|mo)? ?(grado|ano)\b/); if(m) curso=m[0].replace(/ano$/,'año');
-  txt.split(/\n|;|•|·|\u2022/).forEach(function(l){
-    var raw=l.replace(/^[\s\-*–—>]+/,'').trim(); if(!raw) return;
-    var n=norm(raw);
-    if(!colegio&&/\b(escuela|colegio|jardin|instituto|liceo)\b/.test(n)){ colegio=raw.split(/[-–—|]/)[0].trim().slice(0,80); }
-    n=n.replace(/^[a-z ]{2,25}: /,''); raw=raw.replace(/^[^:\d]{2,25}:\s*/,'');
-    var cant=1,q=n.match(/^(\d{1,3})\b\s*(x\s)?/)||n.match(/^(un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce)\b/);
-    if(q){ cant=+q[1]||NUMS[q[1]]||1; n=n.slice(q[0].length).trim(); raw=raw.replace(/^\s*\S+\s*/,''); }
-    var tipo='otro'; for(var i=0;i<REG.length;i++) if(REG[i][0].test(n)){tipo=REG[i][1];break;}
-    if(tipo==='otro'&&(!q&&(/:$/.test(raw)||raw===raw.toUpperCase()||/lista|materiales|utiles|ciclo|curso/.test(n))||n.length<3)) return; // títulos
-    var num=0,k=n.match(/x ?(\d{1,3})\b/)||n.match(/(\d{1,4}) ?(hojas|hs|h\b|cm|colores|gr|g\b|ml)/)||n.match(/\bn ?(\d{1,2})\b/);
-    if(k) num=+k[1];
-    items.push({texto:raw.slice(0,120),cantidad:Math.min(cant,200),tipo:tipo,num:num,detalle:''});
-  });
-  if(!items.length) throw new Error('No encontramos útiles en el texto. Escribí un útil por renglón.');
-  return {es_lista:true,colegio:colegio,curso:curso,items:items.slice(0,150)};
-}
+/* ---------- lectura: texto, PDF y fotos (todo en el celular del cliente, sin costo) ---------- */
 function cargarScript(src){return new Promise(function(ok,ko){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){ko(new Error('No pudimos abrir el lector de PDF.'))};document.head.appendChild(s);});}
-async function textoPDF(b64){
+function espera(t){ $('waitT').textContent=t; }
+async function textoPDF(buf){
   var V='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
   if(!window.pdfjsLib){ await cargarScript(V+'pdf.min.js'); pdfjsLib.GlobalWorkerOptions.workerSrc=V+'pdf.worker.min.js'; }
-  var bin=atob(b64),u=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
-  var doc=await pdfjsLib.getDocument({data:u}).promise, out=[];
-  for(var p=1;p<=Math.min(doc.numPages,10);p++){
-    var tc=await (await doc.getPage(p)).getTextContent(), y=null, linea='';
-    tc.items.forEach(function(it){ var yy=Math.round(it.transform[5]); if(y!==null&&Math.abs(yy-y)>3){out.push(linea);linea='';} linea+=(linea&&!/\s$/.test(linea)?' ':'')+it.str; y=yy; if(it.hasEOL){out.push(linea);linea='';y=null;} });
-    out.push(linea);
+  var doc=await pdfjsLib.getDocument({data:new Uint8Array(buf)}).promise, out=[], fotos=[], n=Math.min(doc.numPages,10);
+  for(var p=1;p<=n;p++){
+    var pg=await doc.getPage(p), L=renglones((await pg.getTextContent()).items, pg.getViewport({scale:1}).width);
+    if(L.join('').replace(/\s/g,'').length>=25) out=out.concat(L,'');
+    else if(fotos.length<4){ var vp=pg.getViewport({scale:1}), k=2000/vp.width, v2=pg.getViewport({scale:k}), cv=document.createElement('canvas'); cv.width=v2.width; cv.height=v2.height;
+      await pg.render({canvasContext:cv.getContext('2d'),viewport:v2}).promise; fotos.push(cv); }
   }
-  // renglones cortados por el ancho de la hoja: se pegan al anterior si este no terminó y el siguiente sigue en minúscula
-  var lin=[]; out.forEach(function(l){ l=l.trim(); if(!l) return; var prev=lin[lin.length-1];
-    if(prev&&!/[.;:!?]$/.test(prev)&&/^[a-záéíóúñü(]/.test(l)) lin[lin.length-1]=prev+' '+l; else lin.push(l); });
-  var t=lin.join('\n').trim();
-  if(t.replace(/\s/g,'').length<15) throw new Error('Ese PDF es una imagen escaneada y no lo podemos leer. Mandalo por WhatsApp o pegá el texto.');
-  return t;
+  if(!fotos.length) return {t:out.join('\n'),ocr:false};
+  return {t:out.join('\n')+'\n'+await leerFotos(fotos),ocr:true};
 }
+/* arma los renglones por posición; si la hoja tiene dos columnas, lee una y después la otra */
+function renglones(items,ancho){
+  var it=items.filter(function(i){return i.str&&i.str.trim()}).map(function(i){return {s:i.str,x:i.transform[4],y:i.transform[5],w:i.width,h:Math.abs(i.transform[3])||10}});
+  var filas=[]; it.slice().sort(function(a,b){return b.y-a.y||a.x-b.x}).forEach(function(i){ var f=filas.find(function(f){return Math.abs(f.y-i.y)<=Math.max(2,i.h*.35)}); if(f) f.i.push(i); else filas.push({y:i.y,h:i.h,i:[i]}); });
+  filas.forEach(function(f){ f.i.sort(function(a,b){return a.x-b.x}); f.t=[]; var fin=null; f.i.forEach(function(i){ var g=fin===null?0:i.x-fin; if(fin===null||g>f.h*2.2) f.t.push({x:i.x,s:i.s}); else f.t[f.t.length-1].s+=(g>f.h*.12?' ':'')+i.s; fin=i.x+i.w; }); });
+  var der=filas.filter(function(f){return f.t.some(function(t){return t.x>ancho*.42&&t.x<ancho*.65})&&f.t[0].x<ancho*.35}).length;
+  if(filas.length>6&&der>=filas.length*.35){ var A=[],B=[]; filas.forEach(function(f){ var a=f.t.filter(function(t){return t.x<=ancho*.42}),b=f.t.filter(function(t){return t.x>ancho*.42}); if(a.length)A.push(a.map(function(t){return t.s}).join(' ')); if(b.length)B.push(b.map(function(t){return t.s}).join(' ')); }); return A.concat('',B); }
+  var out=[],py=null; filas.forEach(function(f){ if(py!==null&&py-f.y>f.h*2.4) out.push(''); out.push(f.t.map(function(t){return t.s}).join(' ')); py=f.y; }); return out;
+}
+/* fotos: Tesseract.js (código abierto) corre en el teléfono; la foto no se sube a ningún lado */
+var TS='https://cdn.jsdelivr.net/npm/', OCR=null;
+async function lector(){ if(OCR) return OCR;
+  if(!window.Tesseract) await cargarScript(TS+'tesseract.js@5.1.1/dist/tesseract.min.js');
+  var w=await Tesseract.createWorker('spa',1,{workerPath:TS+'tesseract.js@5.1.1/dist/worker.min.js',corePath:TS+'tesseract.js-core@5.1.1',langPath:TS+'@tesseract.js-data/spa/4.0.0_best_int',logger:function(m){ if(m.status==='recognizing text') espera('Leyendo la foto… '+Math.round(m.progress*100)+'%'); }});
+  await w.setParameters({tessedit_pageseg_mode:'4',preserve_interword_spaces:'0'}); return OCR=w; }
+/* gris, sin sombras y con contraste: compara cada punto con el fondo de su zona */
+function limpiar(src,giro){
+  var w=src.width,h=src.height,k=Math.max(w,h)>2400?2400/Math.max(w,h):Math.min(w,h)<1100?Math.min(2,1100/Math.min(w,h)):1, W=Math.round(w*k),H=Math.round(h*k), cv=document.createElement('canvas'),c=cv.getContext('2d',{willReadFrequently:true});
+  cv.width=giro%180?H:W; cv.height=giro%180?W:H; c.fillStyle='#fff'; c.fillRect(0,0,cv.width,cv.height); c.translate(cv.width/2,cv.height/2); c.rotate(giro*Math.PI/180); c.drawImage(src,-W/2,-H/2,W,H); c.setTransform(1,0,0,1,0,0);
+  W=cv.width;H=cv.height; var d=c.getImageData(0,0,W,H),p=d.data,B=Math.max(16,Math.round(W/50)),gw=Math.ceil(W/B)+1,gh=Math.ceil(H/B)+1,g=new Float32Array(gw*gh),x,y,i,q=new Uint8Array(W*H);
+  for(i=0;i<q.length;i++) q[i]=(p[i*4]*77+p[i*4+1]*151+p[i*4+2]*28)>>8;
+  for(y=0;y<gh;y++) for(x=0;x<gw;x++){ var v=[],x0=Math.max(0,x*B-B),y0=Math.max(0,y*B-B),x1=Math.min(W,x*B+B),y1=Math.min(H,y*B+B); for(var b=y0;b<y1;b+=3) for(var a=x0;a<x1;a+=3) v.push(q[b*W+a]); v.sort(function(m,n){return m-n}); g[y*gw+x]=v.length?v[Math.floor(v.length*.85)]:255; }
+  for(y=0;y<H;y++){ var fy=y/B,iy=fy|0,ty=fy-iy; for(x=0;x<W;x++){ var fx=x/B,ix=fx|0,tx=fx-ix,o=iy*gw+ix, f=(g[o]*(1-tx)+g[o+1]*tx)*(1-ty)+(g[o+gw]*(1-tx)+g[o+gw+1]*tx)*ty, r=q[y*W+x]/Math.max(f,30); r=(r-.45)/.45; r=r<0?0:r>1?255:r*255; i=(y*W+x)*4; p[i]=p[i+1]=p[i+2]=r; p[i+3]=255; } }
+  c.putImageData(d,0,0); return cv; }
+async function leerFotos(cvs){ var out=[]; espera('Preparando el lector de fotos… la primera vez tarda un poco más.');
+  var w=await lector();
+  for(var i=0;i<cvs.length;i++){ var mejor=null, giros=[0,90,270,180];
+    for(var g=0;g<giros.length;g++){ var r=(await w.recognize(limpiar(cvs[i],giros[g]))).data, n=M.leer(r.text,{ocr:true}).items.length;
+      if(!mejor||n>mejor.n) mejor={n:n,t:r.text,c:r.confidence}; if(n>=3||r.confidence>75) break; }
+    if(mejor) out.push(mejor.t); }
+  return out.join('\n'); }
 
 /* ---------- paso 1: archivo ---------- */
 document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){
@@ -232,84 +237,93 @@ function listo(){ var ok=st.kind==='img'?st.imgs.length:st.kind==='pdf'?!!st.pdf
   $('leer').disabled=!ok;
   $('files').textContent=st.kind==='img'&&st.imgs.length?st.imgs.length+' foto'+(st.imgs.length>1?'s':'')+' lista'+(st.imgs.length>1?'s':''):st.kind==='pdf'&&st.pdf?'PDF listo':''; }
 $('fTxt').oninput=listo;
-function achicar(file){ return new Promise(function(ok,ko){ var img=new Image(),u=URL.createObjectURL(file);
-  img.onload=function(){ var m=1568,w=img.width,h=img.height,k=Math.min(1,m/Math.max(w,h)); var cv=document.createElement('canvas');
-    cv.width=Math.round(w*k); cv.height=Math.round(h*k); cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
-    URL.revokeObjectURL(u); ok(cv.toDataURL('image/jpeg',0.85).split(',')[1]); };
-  img.onerror=function(){ko(new Error('No pudimos abrir la foto.'))}; img.src=u; }); }
-$('fImg').onchange=async function(e){ var fs=[].slice.call(e.target.files,0,4); st.imgs=[];
-  for(var f of fs){ try{ st.imgs.push(await achicar(f)); }catch(er){ err(er.message); } } listo(); };
-$('fPdf').onchange=function(e){ var f=e.target.files[0]; if(!f) return; if(f.size>8e6){err('El PDF pesa mucho (máx. 8 MB).');return;}
-  var r=new FileReader(); r.onload=function(){ st.pdf=String(r.result).split(',')[1]; listo(); }; r.readAsDataURL(f); };
+function abrirFoto(file){ return new Promise(function(ok,ko){ var img=new Image(),u=URL.createObjectURL(file);
+  img.onload=function(){ var k=Math.min(1,2600/Math.max(img.width,img.height)),cv=document.createElement('canvas'); cv.width=Math.round(img.width*k); cv.height=Math.round(img.height*k); cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); URL.revokeObjectURL(u); ok(cv); };
+  img.onerror=function(){ko(new Error('No pudimos abrir la foto. Probá con otra.'))}; img.src=u; }); }
+$('fImg').onchange=async function(e){ err(''); var fs=[].slice.call(e.target.files,0,4); st.imgs=[];
+  for(var f of fs){ try{ st.imgs.push(await abrirFoto(f)); }catch(er){ err(er.message); } } listo(); };
+$('fPdf').onchange=function(e){ err(''); var f=e.target.files[0]; if(!f) return; if(f.size>15e6){err('El PDF pesa mucho (máx. 15 MB).');return;}
+  var r=new FileReader(); r.onload=function(){ st.pdf=r.result; listo(); }; r.readAsArrayBuffer(f); };
 function err(m,id){ var e=$(id||'err'); e.textContent=m; e.hidden=!m; }
 
-$('leer').onclick=async function(){
-  err(''); $('leer').disabled=true; $('wait').hidden=false;
-  try{
-    if(IA){
-      var a={kind:st.kind,tipos:TIPOS.map(function(t){return {id:t.id,n:t.n}})};
-      a.data=st.kind==='img'?st.imgs:st.kind==='pdf'?st.pdf:$('fTxt').value;
-      mostrar(await api('listaExtraer',[a]));
-    } else mostrar(leerTexto(st.kind==='pdf'?await textoPDF(st.pdf):$('fTxt').value));
-  }catch(e){ err(e.message+(/WhatsApp/.test(e.message)?'':' Si preferís, mandanos la lista por WhatsApp.')); }
+async function leerLista(){
+  err(''); $('leer').disabled=true; $('wait').hidden=false; espera('Leyendo la lista…');
+  try{ await CARGA; var r;
+    if(st.kind==='img') r=M.leer(await leerFotos(st.imgs),{ocr:true});
+    else if(st.kind==='pdf'){ var d=await textoPDF(st.pdf.slice(0)); r=M.leer(d.t,{ocr:d.ocr}); }
+    else r=M.leer($('fTxt').value);
+    if(!r.items.length) throw new Error(st.kind==='txt'?'No encontramos útiles en el texto. Escribí un útil por renglón.':'No pudimos leer útiles ahí. Probá con una foto más de cerca y con buena luz, o pegá el texto.');
+    mostrar(r);
+  }catch(e){ err((e&&e.message||'No pudimos leer la lista.')+' Si preferís, mandanos la lista por WhatsApp.'); }
   $('leer').disabled=false; $('wait').hidden=true;
-};
+}
+$('leer').onclick=leerLista;
 
 /* ---------- paso 2: resultado ---------- */
 function mostrar(r){
-  st.meta={colegio:r.colegio||'',curso:r.curso||''};
-  st.items=r.items.map(function(x){return {texto:x.texto,cant:Math.max(1,x.cantidad||1),tipo:BYT[x.tipo]?x.tipo:'otro',num:x.num||0,detalle:x.detalle||'',code:null}});
-  st.nivel='med'; $('res').hidden=false; $('stick').hidden=false;
+  st.items=r.items; st.no=r.no; st.nivel='med'; st.abierto=-1; $('res').hidden=false; $('stick').hidden=false;
   $('col').value=[r.colegio,r.curso].filter(Boolean).join(' · ');
-  var conf=st.items.filter(function(i){return !cands(i).length}).length;
-  $('meta').textContent='Encontramos '+st.items.length+' útiles'+(r.curso?' · '+r.curso:'')+(r.colegio?' · '+r.colegio:'')+(conf?' · '+conf+' a confirmar':'')+'.';
   pintar(); $('res').scrollIntoView({behavior:'smooth'});
 }
+function foto(p){ if(p.sh!=null) return '<span class="ft" style="background-image:url('+CAT+'img/p/s'+String(p.sh).padStart(3,'0')+'.jpg);background-size:SZ;background-position:POS"></span>'.replace('SZ',GRID*100+'% auto').replace('POS',(p.si%GRID)*100/(GRID-1)+'% '+Math.floor(p.si/GRID)*100/(GRID-1)+'%');
+  return p.image?'<span class="ft"><img src="'+esc(p.image)+'" alt="" loading="lazy"></span>':'<span class="ft"></span>'; }
+function opcion(it,p,act){ var u=M.uds(it,p); return '<button type="button" class="op" data-c="'+esc(p.code)+'" aria-pressed="'+!!act+'">'+foto(p)+'<span><b>'+esc(M.nombre(p,it))+'</b><small>'+fmt(p.price)+' '+M.venta(it,p)+(u>1?' · '+u+' = '+fmt(p.price*u):'')+'</small></span></button>'; }
+function panel(it){
+  var c=M.cands(it), T=M.tipo(it.tipo), todos=T?T.c:[], act=M.prod(it,nivelDe()), e=M.elegir(it), l=[];
+  if(st.buscar){ var w=M.norm(st.buscar).split(' '); l=PRODS.filter(function(x){var n=M.norm(x.name+' '+M.nombre(x));return w.every(function(k){return n.indexOf(k)>=0})}).slice(0,20); }
+  else { [e.eco,e.med,e.alta].concat(c,todos).forEach(function(x){ if(x&&l.indexOf(x)<0&&l.length<24) l.push(x); }); }
+  return '<div class="pan"><input class="t bus" placeholder="Buscar otro producto (ej.: cuaderno Rivadavia)" value="'+esc(st.buscar)+'" aria-label="Buscar producto"><div class="ops">'+(l.map(function(x){return opcion(it,x,act&&x.code===act.code)}).join('')||'<p class="small">No encontramos nada con ese nombre.</p>')+'</div>'+
+    '<label class="small">¿No es esto? Elegí qué útil es: <select class="ty"><option value="otro">Otro (a confirmar)</option>'+M.tipos().map(function(t){return '<option value="'+t.id+'"'+(t.id===it.tipo?' selected':'')+'>'+esc(t.n)+'</option>'}).join('')+'</select></label></div>';
+}
+function fila(it,i){
+  var p=M.prod(it,nivelDe()), alt=p?null:M.elegir(it).eco, u=p?M.uds(it,p):it.cant, h;
+  h='<div class="it" data-i="'+i+'">'+(p?foto(p):'<span class="ft vacia">?</span>')+'<div class="cu"><div class="pide">'+esc(it.texto||'Nuevo útil')+'</div>';
+  if(p) h+='<div class="nom">'+esc(M.nombre(p,it))+'</div><div class="cta">'+u+' × '+fmt(p.price)+' <span>'+M.venta(it,p)+'</span>'+(u!==it.cant?'<br><span>La lista pide '+it.cant+(it.sz&&it.sz.h&&M.tipo(it.tipo).mult?' de '+it.sz.h+' hojas':'')+'</span>':'')+'</div>';
+  else h+='<span class="tag">a confirmar</span>'+(alt?'<div class="det">'+esc(M.duda(it,alt))+' <button type="button" class="lk sumar" data-c="'+esc(alt.code)+'">Sumar '+esc(M.nombre(alt,it))+' · '+fmt(M.costo(it,alt))+'</button></div>':'<div class="det">Lo vemos por WhatsApp. No está en el total.</div>');
+  h+='</div><div class="pr">'+(p?fmt(M.costo(it,p)):'—')+'</div><div class="acc"><span class="qt"><button type="button" class="mn" aria-label="Uno menos">−</button><input class="q" inputmode="numeric" value="'+it.cant+'" aria-label="Cantidad que pide la lista"><button type="button" class="ms" aria-label="Uno más">+</button></span><button type="button" class="lk cam" aria-expanded="'+(st.abierto===i)+'">'+(st.abierto===i?'Cerrar':p?'Cambiar producto':'Elegir producto')+'</button><button type="button" class="lk qui">Quitar</button></div>'+(st.abierto===i?panel(it):'')+'</div>';
+  return h;
+}
 function pintar(){
-  // opciones
   $('opts').innerHTML=NIV.map(function(n){ var t=totalNivel(n[0]);
-    return '<button class="opt" aria-pressed="'+(st.nivel===n[0])+'" data-n="'+n[0]+'"><small>'+n[1]+'</small><b>'+fmt(st.curso?t.t*(1-OFF):t.t)+'</b>'+
-      (st.curso?'<span class="off">25% OFF curso</span><small><s>'+fmt(t.t)+'</s></small>':'')+(t.conf?'<small>+ '+t.conf+' a confirmar</small>':'')+'</button>'; }).join('');
-  if(st.nivel==='pers') $('opts').insertAdjacentHTML('beforeend','<small class="small" style="grid-column:1/4">Elegiste productos a mano (presupuesto personalizado).</small>');
-  $('opts').querySelectorAll('.opt').forEach(function(b){b.onclick=function(){ st.nivel=b.dataset.n; st.items.forEach(function(i){i.code=null}); pintar(); }});
-  // ítems
-  var opTipos='<option value="otro">— No está en la lista / otro —</option>'+TIPOS.map(function(t){return '<option value="'+t.id+'">'+esc(t.n)+'</option>'}).join('');
-  $('items').innerHTML=st.items.map(function(it,i){
-    var c=cands(it), p=prodItem(it), sub=p?p.price*uds(it):0;
-    var sel=c.length?'<select data-i="'+i+'" class="pp">'+c.slice(0,60).map(function(x){return '<option value="'+x.code+'"'+(p&&x.code===p.code?' selected':'')+'>'+esc(x.name)+' · '+fmt(x.price)+'</option>'}).join('')+'</select>':'';
-    return '<div class="it"><input class="q" type="number" min="1" max="500" value="'+it.cant+'" data-i="'+i+'" aria-label="Cantidad">'+
-      '<div><div class="tx"><input value="'+esc(it.texto)+'" data-i="'+i+'" class="tt" aria-label="Útil"></div>'+
-      (it.detalle?'<div class="det">Pide: '+esc(it.detalle)+'</div>':'')+(BYT[it.tipo]&&BYT[it.tipo].div?'<div class="det">Viene en paquete: '+uds(it)+' paquete'+(uds(it)>1?'s':'')+'</div>':'')+
-      '<select data-i="'+i+'" class="ty" aria-label="Qué es">'+opTipos.replace('value="'+it.tipo+'"','value="'+it.tipo+'" selected')+'</select>'+sel+'</div>'+
-      '<div class="pr">'+(p?fmt(sub):'<span class="tag">a confirmar</span>')+'<br><button class="x" data-i="'+i+'">quitar</button></div></div>';
-  }).join('')||'<p class="small">La lista está vacía.</p>';
-  var box=$('items');
-  box.querySelectorAll('.q').forEach(function(e){e.onchange=function(){st.items[e.dataset.i].cant=Math.max(1,Math.min(500,parseInt(e.value)||1)); pintar();}});
-  box.querySelectorAll('.tt').forEach(function(e){e.onchange=function(){st.items[e.dataset.i].texto=e.value}});
-  box.querySelectorAll('.ty').forEach(function(e){e.onchange=function(){var it=st.items[e.dataset.i]; it.tipo=e.value; it.code=null; it.num=0; pintar();}});
-  box.querySelectorAll('.pp').forEach(function(e){e.onchange=function(){ fijarActual(); st.items[e.dataset.i].code=e.value; st.nivel='pers'; pintar();}});
-  box.querySelectorAll('.x').forEach(function(e){e.onclick=function(){st.items.splice(+e.dataset.i,1); pintar();}});
-  // total
-  var t=0,conf=0; st.items.forEach(function(it){var p=prodItem(it); if(p) t+=p.price*uds(it); else conf++;});
+    return '<button class="opt" aria-pressed="'+(st.nivel===n[0])+'" data-n="'+n[0]+'"><small><strong>'+n[1]+'</strong></small><b>'+fmt(st.curso?t.t*(1-OFF):t.t)+'</b>'+(st.curso?'<span class="off">25% OFF curso</span><small><s>'+fmt(t.t)+'</s></small>':'')+'<small>'+n[2]+'</small></button>'; }).join('')+
+    (st.nivel==='pers'?'<small class="small" style="grid-column:1/4">Cambiaste productos a mano: el total de abajo es el tuyo.</small>':'');
+  $('opts').querySelectorAll('.opt').forEach(function(b){b.onclick=function(){ st.nivel=b.dataset.n; st.items.forEach(function(i){ if(!i.fijo) i.code=null; }); pintar(); }});
+  $('items').innerHTML=st.items.map(fila).join('')||'<p class="small">La lista está vacía.</p>';
+  $('items').querySelectorAll('.it').forEach(function(r){ var i=+r.dataset.i, it=st.items[i], q=function(s){return r.querySelector(s)}, cant=function(n){ it.cant=Math.max(1,Math.min(200,n||1)); pintar(); };
+    q('.mn').onclick=function(){cant(it.cant-1)}; q('.ms').onclick=function(){cant(it.cant+1)}; q('.q').onchange=function(){cant(parseInt(this.value))};
+    q('.qui').onclick=function(){ st.items.splice(i,1); st.abierto=-1; pintar(); };
+    q('.cam').onclick=function(){ st.abierto=st.abierto===i?-1:i; st.buscar=''; pintar(); };
+    if(q('.sumar')) q('.sumar').onclick=function(){ it.code=this.dataset.c; it.fijo=1; pintar(); };
+    if(st.abierto!==i) return;
+    r.querySelectorAll('.op').forEach(function(b){b.onclick=function(){ congelar(); it.code=b.dataset.c; if(!M.cands(it).some(function(x){return String(x.code)===b.dataset.c})&&!(M.tipo(it.tipo)||{c:[]}).c.some(function(x){return String(x.code)===b.dataset.c})) it.tipo='otro'; if(!it.texto) it.texto=M.nombre(M.producto(it.code)); it.fijo=it.fijo||0; st.nivel='pers'; st.abierto=-1; pintar(); }});
+    q('.ty').onchange=function(){ it.tipo=this.value; it.code=null; it.fijo=0; if(!it.texto) it.texto=(M.tipo(it.tipo)||{n:'Otro'}).n; pintar(); };
+    q('.bus').oninput=function(){ var v=this.value; clearTimeout(st.tm); st.tm=setTimeout(function(){ st.buscar=v.trim(); pintar(); var b=$('items').querySelector('.bus'); if(b){ b.value=v; b.focus(); b.setSelectionRange(v.length,v.length); } },350); };
+  });
+  var t=0,conf=0; st.items.forEach(function(it){var p=M.prod(it,nivelDe()); if(p) t+=M.costo(it,p); else conf++;});
   st.total=t; st.conf=conf;
+  $('meta').textContent='Encontramos '+st.items.length+' útiles'+(conf?': '+(st.items.length-conf)+' con precio y '+conf+' a confirmar por WhatsApp':'')+'.';
+  var nq=st.no.filter(function(x){return x.q}), nt=st.no.length-nq.length;
+  $('noBox').hidden=!nq.length&&!nt; $('noT').textContent=nq.length?'No sumamos '+nq.length+' cosa'+(nq.length>1?'s':'')+' de la lista':'No sumamos los avisos y títulos'; 
+  $('noL').innerHTML=nq.map(function(x){return '<li>'+esc(x.t.slice(0,140))+' <button type="button" class="lk" data-k="'+st.no.indexOf(x)+'">Consultar</button></li>'}).join('')+(nt?'<li class="small">También dejamos afuera '+nt+' renglones que son títulos, avisos o libros.</li>':'');
+  $('noL').querySelectorAll('button').forEach(function(b){b.onclick=function(){ var x=st.no.splice(+b.dataset.k,1)[0]; st.items.push({texto:x.t.slice(0,110),ref:'',cant:1,tipo:'otro',sz:{},code:null}); pintar(); }});
   $('tot').textContent=fmt(st.curso?t*(1-OFF):t);
   $('totLbl').textContent=st.curso?'Total estimado con 25% OFF':'Total estimado';
-  $('totOff').textContent=(st.curso?'Sin descuento: '+fmt(t)+'. ':'')+(conf?conf+' útil'+(conf>1?'es':'')+' a confirmar por WhatsApp (no está'+(conf>1?'n':'')+' sumado'+(conf>1?'s':'')+').':'');
-  $('stLbl').textContent=st.nivel==='pers'?'Personalizado':NIV.find(function(n){return n[0]===st.nivel})[1];
+  $('totOff').textContent=(st.curso?'Sin descuento: '+fmt(t)+'. ':'')+(conf?conf+' útil'+(conf>1?'es':'')+' a confirmar: no está'+(conf>1?'n':'')+' en el total.':'');
+  $('stLbl').textContent=st.nivel==='pers'?'Tu elección':NIV.find(function(n){return n[0]===st.nivel})[1];
   $('stTot').textContent=$('tot').textContent;
 }
-// al cambiar un producto a mano, se congela lo que se estaba viendo en los demás ítems
-function fijarActual(){ if(st.nivel==='pers') return; st.items.forEach(function(it){ if(!it.code){ var p=pick(cands(it),st.nivel); if(p) it.code=p.code; } }); }
+// al cambiar un producto a mano, los demás quedan como se estaban viendo
+function congelar(){ if(st.nivel==='pers') return; st.items.forEach(function(it){ if(!it.code){ var p=M.prod(it,st.nivel); if(p) it.code=p.code; } }); }
 $('curso').onchange=function(){st.curso=this.checked; pintar();};
-$('add').onclick=function(){ st.items.push({texto:'',cant:1,tipo:'otro',num:0,detalle:'',code:null}); pintar();
-  var t=$('items').querySelectorAll('.tt'); t[t.length-1].focus(); };
+$('add').onclick=function(){ st.items.push({texto:'',ref:'',cant:1,tipo:'otro',sz:{},code:null}); st.abierto=st.items.length-1; st.buscar=''; pintar();
+  var t=$('items').querySelector('.bus'); if(t) t.focus(); };
 
 /* ---------- paso 3: pedir ---------- */
 $('pedir').onclick=async function(){
   err('','err2'); var b=$('pedir'); b.disabled=true; b.textContent='Guardando tu lista…';
   try{
     var niv=st.nivel==='pers'?'Personalizada':NIV.find(function(n){return n[0]===st.nivel})[1];
-    var items=st.items.map(function(it){var p=prodItem(it); return {texto:it.texto||(BYT[it.tipo]||{}).n||'',tipo:it.tipo,cant:uds(it),code:p?p.code:null}});
+    var items=st.items.map(function(it){var p=M.prod(it,nivelDe()); return {texto:it.texto||'Otro',tipo:it.tipo,cant:p?M.uds(it,p):it.cant,code:p?p.code:null}});
     var r=await api('listaPedir',[{nombre:$('nom').value,colegio:$('col').value,opcion:niv,curso:st.curso,anuncio:origen(),items:items}]);
     var msg='Hola BZ! Quiero pedir la lista escolar *'+r.id+'*'+($('col').value?' ('+$('col').value+')':'')+'.\n'+
       'Opción: '+niv+' · '+items.length+' útiles · total estimado '+fmt(r.total)+(r.conf?' + '+r.conf+' a confirmar':'')+'.'+
@@ -322,9 +336,8 @@ $('pedir').onclick=async function(){
 };
 
 /* ---------- arranque ---------- */
-if(IA){ $('fotoIA').hidden=false; $('fotoWA').hidden=true; }
 $('waFoto').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola BZ! Les mando la foto de la lista escolar para que me la coticen.');
-cargar().catch(function(){err('No pudimos cargar los precios. Recargá la página.');});
+var CARGA=cargar(); CARGA.catch(function(){err('No pudimos cargar los precios. Recargá la página.');});
 </script>
 </body>
 </html>
